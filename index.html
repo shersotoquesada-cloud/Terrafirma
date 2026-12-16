@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bunny Angela Live 24/7 — Casa Compartida de Conejita</title>
+  <style>
+    :root {
+      --bg: #17121e;
+      --panel: #231b2e;
+      --panel-2: #2c223a;
+      --ink: #fbf6ff;
+      --muted: #c2b4d6;
+      --accent: #f29bc1;
+      --accent-2: #9ce0d4;
+      --gold: #f6cf78;
+      --danger: #f07d8e;
+      --border: rgba(242, 155, 193, 0.24);
+      --shadow: 0 22px 60px rgba(8, 5, 14, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(242, 155, 193, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(156, 224, 212, 0.12), transparent 45%),
+        linear-gradient(180deg, #15101c, var(--bg));
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #b88cff);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #181022;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(242, 155, 193, 0.3);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(156, 224, 212, 0.12);
+      border: 1px solid rgba(156, 224, 212, 0.35);
+      color: var(--accent-2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent-2);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: rgba(242, 155, 193, 0.16);
+      transform: translateY(-1px);
+    }
+
+    button:active { transform: translateY(0) scale(0.98); }
+
+    button.active {
+      background: var(--accent);
+      color: #191124;
+      border-color: var(--accent);
+    }
+
+    button.gold-btn {
+      background: linear-gradient(135deg, var(--gold), #f3a66f);
+      color: #1c1308;
+      border: none;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .room-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 9px 11px;
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .meter {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .meter > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #120d19;
+      aspect-ratio: 16 / 10;
+      min-height: 310px;
+    }
+
+    #worldCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .bubble-speech {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 18, 36, 0.9);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      max-width: 88%;
+      text-align: center;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .action-dock {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+
+    .subpanel {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .subpanel h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .swatch.selected {
+      transform: scale(1.15);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .decor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .decor-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+    }
+
+    .side-col {
+      display: grid;
+      gap: 16px;
+    }
+
+    .side-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
+    }
+
+    .side-card h2 {
+      margin: 0;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-code-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 120px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .friends-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .friend-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .friend-chip.online {
+      border-color: rgba(156, 224, 212, 0.45);
+      color: var(--accent-2);
+    }
+
+    .chat-feed {
+      max-height: 250px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .msg {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 13px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .msg.system {
+      background: rgba(156, 224, 212, 0.08);
+      border-color: rgba(156, 224, 212, 0.22);
+      color: var(--accent-2);
+      font-size: 12px;
+    }
+
+    .msg-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+
+    .quick-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-reactions button {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .activity-log {
+      max-height: 170px;
+      overflow-y: auto;
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .log-item {
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">BA</div>
+        <div>
+          <h1>Bunny Angela Live 24/7</h1>
+          <p id="statusSubtitle">Casa compartida de la conejita · Sincronizada en vivo entre pestañas y amigos</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="live-pill"><span class="live-dot"></span> 24/7 EN VIVO</span>
+        <button id="coinsBtn" class="gold-btn">🪙 <span id="coinsVal">120</span></button>
+        <button id="soundToggleBtn">🔊 Voz y sonidos: ON</button>
+        <button id="micToggleBtn">🎙️ Escuchar voz: OFF</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- ESCENARIO PRINCIPAL -->
+      <section class="stage-card">
+        <div class="room-tabs" role="tablist" aria-label="Habitaciones de la casa">
+          <button class="active" data-room="living">🛋️ Sala</button>
+          <button data-room="kitchen">🍓 Cocina</button>
+          <button data-room="bath">🛁 Baño</button>
+          <button data-room="bedroom">🌙 Cuarto</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <div class="stat-head"><span>Ánimo</span><span id="moodPct">85%</span></div>
+            <div class="meter"><span id="moodBar" style="width:85%; background:#f29bc1;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>Hambre</span><span id="hungerPct">70%</span></div>
+            <div class="meter"><span id="hungerBar" style="width:70%; background:#f6cf78;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>Limpieza</span><span id="cleanPct">80%</span></div>
+            <div class="meter"><span id="cleanBar" style="width:80%; background:#9ce0d4;"></span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>Energía</span><span id="energyPct">75%</span></div>
+            <div class="meter"><span id="energyBar" style="width:75%; background:#b88cff;"></span></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="worldCanvas" width="960" height="600"></canvas>
+          <div class="bubble-speech" id="speechBubble">¡Hola! Tócame, cámbia de color o invitemos a tus amigos a la casa 24/7.</div>
+        </div>
+
+        <div class="action-dock" id="roomActions"></div>
+
+        <!-- PERSONALIZACIÓN DE LA CONEJITA Y COSAS DE LA CASA -->
+        <div class="subpanel">
+          <h2>🎨 Color de la conejita y expresión</h2>
+          <div class="swatch-row" id="furSwatches"></div>
+          <div class="swatch-row">
+            <button data-expr="happy" class="active">😊 Feliz</button>
+            <button data-expr="wink">😉 Guiño</button>
+            <button data-expr="surprised">😮 Sorpresa</button>
+            <button data-expr="sleepy">😌 Mimosa</button>
+            <button id="repeatBtn">🗣️ Repetir frase</button>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <h2>🏡 Cosas de la casa (decoración en vivo)</h2>
+          <div class="decor-grid" id="decorGrid"></div>
+          <p class="hint-text">Tip: Toca directamente a la conejita para darle cariño/cosquillas, o toca los objetos de cada habitación (como la bañera, la comida, la lámpara o el sofá) para interactuar.</p>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: SALA 24/7, AMIGOS, CHAT Y BITÁCORA -->
+      <aside class="side-col">
+        <div class="side-card">
+          <h2>
+            <span>👥 Sala 24/7 y Amigos</span>
+            <span id="onlineCount" style="font-size:12px; color:var(--accent-2);">1 en línea</span>
+          </h2>
+
+          <div class="room-code-box">
+            <input type="text" id="playerNameInput" placeholder="Tu nombre..." maxlength="18" />
+            <input type="text" id="roomCodeInput" placeholder="Código de casa" maxlength="16" />
+            <button id="joinRoomBtn" class="active">Conectar</button>
+            <button id="copyInviteBtn" title="Copiar enlace de la sala">🔗 Invitar</button>
+          </div>
+
+          <div class="friends-list" id="friendsList"></div>
+          <p class="hint-text">Abre este mismo archivo en otra pestaña o dispositivo con el <strong>mismo código de casa</strong> (o comparte el enlace) para ver cambios de color, cuidados, decoración y chat en tiempo real.</p>
+        </div>
+
+        <div class="side-card">
+          <h2><span>💬 Chat en vivo con amigos</span></h2>
+
+          <div class="quick-reactions" id="quickReactions">
+            <button data-quick="¡Mira qué linda quedó hoy! ✨">¡Mira qué linda! ✨</button>
+            <button data-quick="¡Le toca baño de burbujas! 🛁">¡Baño de burbujas! 🛁</button>
+            <button data-quick="¡Tiene hambre, denle algo rico! 🍓">¡Tiene hambre! 🍓</button>
+            <button data-quick="¡Qué color tan bonito le pusiste! 🎨">¡Qué color! 🎨</button>
+          </div>
+
+          <div class="chat-feed" id="chatFeed"></div>
+
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Escribe un mensaje a la casa..." maxlength="180" autocomplete="off" />
+            <button type="submit" class="active">Enviar</button>
+          </form>
+        </div>
+
+        <div class="side-card">
+          <h2><span>🕒 Actividad 24/7 en la casa</span></h2>
+          <div class="activity-log" id="activityLog"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FUR_COLORS = [
+      { name: "Nieve Perla", fur: "#fff7fb", inner: "#f5b8d0", cheek: "#ff9ec4" },
+      { name: "Rosa Ángela", fur: "#ffd6e7", inner: "#f48fb1", cheek: "#ff7aa8" },
+      { name: "Lavanda Suave", fur: "#e5d7ff", inner: "#c39ef7", cheek: "#e49be8" },
+      { name: "Menta Dulce", fur: "#d2f7ee", inner: "#7cd6c4", cheek: "#ff9fc2" },
+      { name: "Durazno Cálido", fur: "#ffe1c6", inner: "#f7a97e", cheek: "#ff8c94" },
+      { name: "Cielo Pastel", fur: "#d4ecff", inner: "#8cc4f2", cheek: "#ffa6c9" },
+      { name: "Caramelo Suave", fur: "#ebd0b5", inner: "#d49b72", cheek: "#f28d9f" },
+      { name: "Medianoche Lila", fur: "#4b3f6b", inner: "#9e7bc9", cheek: "#e87ea8" }
+    ];
+
+    const DECOR_ITEMS = [
+      { id: "rug", label: "Alfombra mullida", cost: 25, icon: "🧶" },
+      { id: "lamp", label: "Lámpara de estrellas", cost: 35, icon: "✨" },
+      { id: "plant", label: "Maceta de flores", cost: 30, icon: "🌸" },
+      { id: "frame", label: "Cuadro de amigas", cost: 40, icon: "🖼️" }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialRoom = (urlParams.get("casa") || "CONEJITA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "CONEJITA-247";
+    const clientId = "u_" + Math.random().toString(36).slice(2, 9);
+
+    function storageKey(room) {
+      return `bunny_angela_live_247_${room}`;
+    }
+
+    function defaultState(room) {
+      return {
+        room,
+        updatedAt: Date.now(),
+        coins: 120,
+        roomView: "living",
+        furIndex: 1,
+        expression: "happy",
+        speech: "¡Hola! Bienvenidos a nuestra casa 24/7.",
+        stats: { mood: 85, hunger: 72, clean: 80, energy: 78 },
+        decor: { rug: true, lamp: true, plant: true, frame: false },
+        bubbles: [],
+        foam: 0,
+        sleeping: false,
+        messages: [
+          { id: "m1", author: "Conejita", text: "¡Esta casa está abierta 24/7! Cambia mi color, decora o chatea con tus amigos.", time: nowTime(), system: true }
+        ],
+        logs: [
+          { id: "l1", text: "Casa 24/7 iniciada", time: nowTime() }
+        ]
+      };
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    let currentRoom = initialRoom;
+    let playerName = localStorage.getItem("bunny_player_name") || "Tú";
+    let state = loadRoomState(currentRoom);
+    let soundEnabled = true;
+    let micActive = false;
+    let micStream = null;
+    let micRaf = null;
+    let audioCtx = null;
+
+    // Presencia de amigos en la misma sala
+    let presence = {};
+    presence[clientId] = { name: playerName, lastSeen: Date.now() };
+
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(`bunny_live_${currentRoom}`) : null;
+    let activeChannel = channel;
+
+    function loadRoomState(room) {
+      try {
+        const raw = localStorage.getItem(storageKey(room));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...defaultState(room), ...parsed, stats: { ...defaultState(room).stats, ...(parsed.stats || {}) }, decor: { ...defaultState(room).decor, ...(parsed.decor || {}) } };
+        }
+      } catch (_) {}
+      return defaultState(room);
+    }
+
+    function saveAndBroadcast(logText = null, speakText = null) {
+      if (speakText) state.speech = speakText;
+      if (logText) {
+        state.logs = [{ id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), text: logText, time: nowTime() }, ...(state.logs || [])].slice(0, 25);
+      }
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(storageKey(currentRoom), JSON.stringify(state));
+      } catch (_) {}
+
+      if (activeChannel) {
+        activeChannel.postMessage({ type: "STATE_SYNC", sender: clientId, state });
+      }
+      renderAll();
+    }
+
+    function pingPresence() {
+      presence[clientId] = { name: playerName, lastSeen: Date.now() };
+      prunePresence();
+      if (activeChannel) {
+        activeChannel.postMessage({ type: "PRESENCE", sender: clientId, name: playerName, ts: Date.now() });
+      }
+      renderFriends();
+    }
+
+    function prunePresence() {
+      const cutoff = Date.now() - 12000;
+      for (const id of Object.keys(presence)) {
+        if (presence[id].lastSeen < cutoff) delete presence[id];
+      }
+    }
+
+    function attachChannel(room) {
+      if (activeChannel) activeChannel.close();
+      activeChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(`bunny_live_${room}`) : null;
+      if (!activeChannel) return;
+
+      activeChannel.onmessage = (ev) => {
+        const data = ev.data;
+        if (!data || data.sender === clientId) return;
+        if (data.type === "PRESENCE") {
+          presence[data.sender] = { name: data.name || "Amiga/o", lastSeen: Date.now() };
+          prunePresence();
+          renderFriends();
+        } else if (data.type === "STATE_SYNC" && data.state) {
+          if ((data.state.updatedAt || 0) >= (state.updatedAt || 0)) {
+            state = data.state;
+            renderAll();
+          }
+        }
+      };
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === storageKey(currentRoom) && ev.newValue) {
+        try {
+          const incoming = JSON.parse(ev.newValue);
+          if ((incoming.updatedAt || 0) >= (state.updatedAt || 0)) {
+            state = incoming;
+            renderAll();
+          }
+        } catch (_) {}
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function playChime(freq = 580, dur = 0.09, type = "sine") {
+      if (!soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function speakPhrase(text) {
+      if (!text) return;
+      state.speech = text;
+      document.getElementById("speechBubble").textContent = text;
+      if (soundEnabled && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "es-ES";
+          utter.pitch = 1.45;
+          utter.rate = 1.05;
+          utter.volume = 0.7;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+    }
+
+    function clampStat(val) {
+      return Math.max(0, Math.min(100, Math.round(val)));
+    }
+
+    function applyCare({ mood = 0, hunger = 0, clean = 0, energy = 0, coins = 0, say = "", log = "" }) {
+      state.stats.mood = clampStat(state.stats.mood + mood);
+      state.stats.hunger = clampStat(state.stats.hunger + hunger);
+      state.stats.clean = clampStat(state.stats.clean + clean);
+      state.stats.energy = clampStat(state.stats.energy + energy);
+      state.coins = Math.max(0, state.coins + coins);
+      playChime(640, 0.1, "triangle");
+      if (say) speakPhrase(say);
+      saveAndBroadcast(log || null, say || state.speech);
+    }
+
+    // Acciones contextuales por habitación
+    const ROOM_ACTIONS = {
+      living: [
+        { label: "💕 Dar cariño (+Ánimo)", run: () => applyCare({ mood: 10, coins: 5, say: "¡Qué rico cariño! Me encanta estar contigo ✨", log: `${playerName} dio cariño a la conejita` }) },
+        { label: "🎀 Jugar con pelota (+Monedas)", run: () => {
+          spawnBubbles(8, "#f29bc1");
+          applyCare({ mood: 14, energy: -8, coins: 15, say: "¡A jugar! ¡Atrápame si puedes!", log: `${playerName} jugó con la conejita (+15 monedas)` });
+        }},
+        { label: "💬 Saludar a la casa", run: () => speakPhrase(`¡Hola ${playerName}! La casa está abierta 24/7.`) }
+      ],
+      kitchen: [
+        { label: "🍓 Dar fresa dulce (+Hambre)", run: () => applyCare({ hunger: 18, mood: 6, coins: 5, say: "¡Mmm, fresa fresca! Qué delicia.", log: `${playerName} le dio una fresa` }) },
+        { label: "🥕 Dar zanahoria crujiente", run: () => applyCare({ hunger: 22, energy: 5, coins: 6, say: "¡Ñam ñam! Crocante y rica.", log: `${playerName} le dio una zanahoria` }) },
+        { label: "🧋 Batido de moras", run: () => applyCare({ hunger: 15, mood: 12, energy: 8, coins: 8, say: "¡Qué refrescante batido! Gracias 💖", log: `${playerName} le sirvió un batido` }) }
+      ],
+      bath: [
+        { label: "🧼 Poner espuma de jabón", run: () => {
+          state.foam = Math.min(100, (state.foam || 0) + 45);
+          spawnBubbles(16, "#d9f7ff");
+          applyCare({ mood: 6, coins: 5, say: "¡Cuánta espuma esponjosa! Haz clic en las burbujas.", log: `${playerName} puso espuma en el baño` });
+        }},
+        { label: "🚿 Enjuagar y secar (+Limpieza)", run: () => {
+          state.foam = 0;
+          state.bubbles = [];
+          applyCare({ clean: 28, mood: 10, coins: 12, say: "¡Listo! Huelo a flores frescas y estoy limpia.", log: `${playerName} bañó a la conejita (+12 monedas)` });
+        }},
+        { label: "🫧 Reventar burbujas", run: () => {
+          const popped = (state.bubbles || []).length;
+          state.bubbles = [];
+          applyCare({ mood: 8, coins: popped ? Math.min(15, popped * 2 + 4) : 4, say: "¡Pop pop! Me encantan las burbujas.", log: `${playerName} reventó burbujas` });
+        }}
+      ],
+      bedroom: [
+        { label: "🌙 Dormir siesta (+Energía)", run: () => {
+          state.sleeping = !state.sleeping;
+          applyCare({
+            energy: state.sleeping ? 16 : 6,
+            mood: 5,
+            say: state.sleeping ? "Zzz... dulces sueños en nuestra casita 🌙" : "¡Buenos días! Ya desperté con energía.",
+            log: state.sleeping ? `${playerName} acostó a la conejita` : `${playerName} despertó a la conejita`
+          });
+        }},
+        { label: "📖 Contar cuento corto", run: () => applyCare({ mood: 14, energy: 6, coins: 8, say: "Érase una vez una conejita con una casa llena de amigos...", log: `${playerName} le contó un cuento` }) }
+      ]
+    };
+
+    function spawnBubbles(count, color = "#fff") {
+      state.bubbles = state.bubbles || [];
+      for (let i = 0; i < count; i++) {
+        state.bubbles.push({
+          x: 0.25 + Math.random() * 0.5,
+          y: 0.35 + Math.random() * 0.4,
+          r: 8 + Math.random() * 14,
+          vy: -0.0012 - Math.random() * 0.0018,
+          color
+        });
+      }
+    }
+
+    // Dibujo en canvas de la habitación + decoración + conejita estilo My Talking Angela
+    const canvas = document.getElementById("worldCanvas");
+    const ctx = canvas.getContext("2d");
+    let bunnyBounce = 0;
+    let blinkTimer = 0;
+    let isBlinking = false;
+
+    function triggerBounce() {
+      bunnyBounce = 1;
+    }
+
+    function drawRoomBackground(w, h) {
+      const room = state.roomView;
+      const wallGrads = {
+        living: ["#2e2242", "#1e162d"],
+        kitchen: ["#3c2334", "#241522"],
+        bath: ["#1b3142", "#11202c"],
+        bedroom: ["#1c1936", "#110f24"]
+      };
+      const [topCol, botCol] = wallGrads[room] || wallGrads.living;
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
+      wallGrad.addColorStop(0, topCol);
+      wallGrad.addColorStop(1, botCol);
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, w, h * 0.72);
+
+      // Piso
+      const floorGrad = ctx.createLinearGradient(0, h * 0.72, 0, h);
+      floorGrad.addColorStop(0, room === "bath" ? "#264459" : "#3a293c");
+      floorGrad.addColorStop(1, room === "bath" ? "#172b3a" : "#221724");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+      // Línea de zócalo
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(0, h * 0.715, w, 4);
+
+      // Ventana con cielo
+      ctx.save();
+      ctx.fillStyle = room === "bedroom" ? "#10142c" : "#293b59";
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(w * 0.08, h * 0.11, w * 0.19, h * 0.28, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      // Luna o estrellita en ventana
+      ctx.fillStyle = "#fff1b8";
+      ctx.beginPath();
+      ctx.arc(w * 0.15, h * 0.2, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Decoración de la casa activa
+      if (state.decor.rug) {
+        ctx.save();
+        ctx.fillStyle = "rgba(242, 155, 193, 0.22)";
+        ctx.strokeStyle = "rgba(242, 155, 193, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.84, w * 0.24, h * 0.075, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (state.decor.lamp) {
+        ctx.save();
+        const lx = w * 0.78, ly = h * 0.54;
+        const glow = ctx.createRadialGradient(lx, ly - 30, 6, lx, ly - 30, 115);
+        glow.addColorStop(0, "rgba(246, 207, 120, 0.35)");
+        glow.addColorStop(1, "rgba(246, 207, 120, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(lx, ly - 30, 115, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f6cf78";
+        ctx.beginPath();
+        ctx.moveTo(lx - 24, ly - 25);
+        ctx.lineTo(lx + 24, ly - 25);
+        ctx.lineTo(lx + 14, ly - 52);
+        ctx.lineTo(lx - 14, ly - 52);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#d9b7ff";
+        ctx.fillRect(lx - 3, ly - 25, 6, 46);
+        ctx.fillRect(lx - 16, ly + 19, 32, 6);
+        ctx.restore();
+      }
+
+      if (state.decor.plant) {
+        ctx.save();
+        const px = w * 0.89, py = h * 0.69;
+        ctx.fillStyle = "#e8927c";
+        ctx.beginPath();
+        ctx.moveTo(px - 18, py);
+        ctx.lineTo(px + 18, py);
+        ctx.lineTo(px + 13, py - 24);
+        ctx.lineTo(px - 13, py - 24);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#7cd6c4";
+        ctx.beginPath();
+        ctx.arc(px - 10, py - 34, 13, 0, Math.PI * 2);
+        ctx.arc(px + 10, py - 34, 13, 0, Math.PI * 2);
+        ctx.arc(px, py - 46, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ff9bc4";
+        ctx.beginPath();
+        ctx.arc(px, py - 44, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      if (state.decor.frame) {
+        ctx.save();
+        const fx = w * 0.42, fy = h * 0.14;
+        ctx.fillStyle = "#38284a";
+        ctx.strokeStyle = "#f6cf78";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(fx, fy, 118, 84, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f29bc1";
+        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("AMIGAS 24/7", fx + 59, fy + 38);
+        ctx.fillStyle = "#9ce0d4";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText(`Sala: ${currentRoom}`, fx + 59, fy + 60);
+        ctx.restore();
+      }
+
+      // Mueble principal de cada habitación
+      if (room === "bath") {
+        ctx.save();
+        const bx = w * 0.66, by = h * 0.62;
+        ctx.fillStyle = "#e9f5ff";
+        ctx.beginPath();
+        ctx.roundRect(bx, by, 175, 68, [10, 10, 28, 28]);
+        ctx.fill();
+        ctx.fillStyle = "#7cd6c4";
+        ctx.fillRect(bx + 8, by + 10, 159, 14);
+        ctx.restore();
+      } else if (room === "kitchen") {
+        ctx.save();
+        const mx = w * 0.66, my = h * 0.66;
+        ctx.fillStyle = "#5c3c52";
+        ctx.beginPath();
+        ctx.roundRect(mx, my, 170, 20, 8);
+        ctx.fill();
+        ctx.fillStyle = "#ff7aa8";
+        ctx.beginPath();
+        ctx.arc(mx + 42, my - 8, 10, 0, Math.PI * 2);
+        ctx.arc(mx + 88, my - 10, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (room === "bedroom") {
+        ctx.save();
+        const cx = w * 0.14, cy = h * 0.62;
+        ctx.fillStyle = "#4b3869";
+        ctx.beginPath();
+        ctx.roundRect(cx, cy, 165, 58, 12);
+        ctx.fill();
+        ctx.fillStyle = "#f29bc1";
+        ctx.beginPath();
+        ctx.roundRect(cx + 8, cy + 12, 149, 36, 8);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawBunny(w, h, time) {
+      const palette = FUR_COLORS[state.furIndex] || FUR_COLORS[1];
+      const cx = w * 0.5;
+      const breath = Math.sin(time * 0.0032) * 3.5;
+      const bounceOffset = -Math.sin(bunnyBounce * Math.PI) * 24;
+      const cy = h * 0.57 + breath + bounceOffset;
+
+      // Sombra en el suelo
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.83, 68 - Math.abs(bounceOffset) * 0.4, 15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Orejas largas de conejita
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(side * 28, -56);
+        ctx.rotate(side * 0.16 + Math.sin(time * 0.0025 + side) * 0.04);
+
+        ctx.fillStyle = palette.fur;
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, -34, 17, 44, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = palette.inner;
+        ctx.beginPath();
+        ctx.ellipse(0, -34, 9, 30, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Cuerpo
+      ctx.fillStyle = palette.fur;
+      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 44, 48, 52, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Lazo/moñito coqueto en el pecho
+      ctx.fillStyle = "#f29bc1";
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.lineTo(-18, -4);
+      ctx.lineTo(-14, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.lineTo(18, -4);
+      ctx.lineTo(14, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#f6cf78";
+      ctx.beginPath();
+      ctx.arc(0, 6, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cabeza grande expresiva estilo My Talking Angela
+      ctx.fillStyle = palette.fur;
+      ctx.beginPath();
+      ctx.ellipse(0, -26, 58, 48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Mejillas rosadas
+      ctx.fillStyle = palette.cheek;
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.ellipse(-32, -14, 11, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(32, -14, 11, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Ojos grandes y pestañas
+      const expr = state.sleeping ? "sleepy" : state.expression;
+      for (const side of [-1, 1]) {
+        const ex = side * 21;
+        const ey = -30;
+
+        if (expr === "sleepy" || isBlinking || (expr === "wink" && side === 1)) {
+          ctx.strokeStyle = "#2b1b3d";
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(ex, ey, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else {
+          const r = expr === "surprised" ? 13 : 11;
+          ctx.fillStyle = "#231533";
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, r * 0.92, r, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Brillo en el ojo
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(ex - 3.5, ey - 4, 3.8, 0, Math.PI * 2);
+          ctx.arc(ex + 3.5, ey + 2.5, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pestañita lateral
+          ctx.strokeStyle = "#231533";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(ex + side * 8, ey - 7);
+          ctx.lineTo(ex + side * 14, ey - 11);
+          ctx.stroke();
+        }
+      }
+
+      // Naricita y boca
+      ctx.fillStyle = "#ff85b3";
+      ctx.beginPath();
+      ctx.ellipse(0, -17, 5.5, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#2b1b3d";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      if (expr === "surprised") {
+        ctx.fillStyle = "#ff85b3";
+        ctx.beginPath();
+        ctx.arc(0, -6, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-6, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(6, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Espuma del baño si tiene espuma puesta
+      if ((state.foam || 0) > 0) {
+        const puffs = Math.ceil((state.foam / 100) * 14);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        for (let i = 0; i < puffs; i++) {
+          const angle = (i / puffs) * Math.PI * 2;
+          const px = Math.cos(angle) * 34;
+          const py = 24 + Math.sin(angle) * 26;
+          ctx.beginPath();
+          ctx.arc(px, py, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+
+      // Burbujas flotantes
+      state.bubbles = state.bubbles || [];
+      for (let i = state.bubbles.length - 1; i >= 0; i--) {
+        const b = state.bubbles[i];
+        b.y += b.vy;
+        if (b.y < 0.08) {
+          state.bubbles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fillStyle = "rgba(180, 238, 255, 0.22)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderFrame(time) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawRoomBackground(canvas.width, canvas.height);
+      drawBunny(canvas.width, canvas.height, time);
+
+      if (bunnyBounce > 0) {
+        bunnyBounce = Math.max(0, bunnyBounce - 0.045);
+      }
+
+      blinkTimer += 16;
+      if (!isBlinking && blinkTimer > 3400) {
+        isBlinking = true;
+        blinkTimer = 0;
+      } else if (isBlinking && blinkTimer > 150) {
+        isBlinking = false;
+        blinkTimer = 0;
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+    requestAnimationFrame(renderFrame);
+
+    // Clic o toque en el canvas: reventar burbujas o acariciar a la conejita
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+
+      // Revisar si tocó una burbuja
+      state.bubbles = state.bubbles || [];
+      for (let i = state.bubbles.length - 1; i >= 0; i--) {
+        const b = state.bubbles[i];
+        const dx = nx - b.x;
+        const dy = ny - b.y;
+        if (Math.hypot(dx * canvas.width, dy * canvas.height) <= b.r + 14) {
+          state.bubbles.splice(i, 1);
+          playChime(780, 0.06, "sine");
+          applyCare({ mood: 3, coins: 2, say: "¡Pop! Burbuja reventada ✨" });
+          return;
+        }
+      }
+
+      triggerBounce();
+      playChime(660, 0.08, "triangle");
+      applyCare({
+        mood: 5,
+        coins: 2,
+        say: "¡Jeje, cosquillas! Qué bueno que estés aquí.",
+        log: `${playerName} acarició a la conejita`
+      });
+    });
+
+    // Escucha opcional por micrófono para que rebote y responda cuando le hablas
+    const micBtn = document.getElementById("micToggleBtn");
+    micBtn.onclick = async () => {
+      if (micActive) {
+        stopMic();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Tu navegador no permite micrófono aquí");
+        return;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        const src = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        micActive = true;
+        micBtn.classList.add("active");
+        micBtn.textContent = "🎙️ Escuchar voz: ON";
+        showToast("Micrófono activo: ¡háblale a la conejita!");
+
+        let lastReply = 0;
+        const tick = () => {
+          if (!micActive) return;
+          analyser.getByteFrequencyData(data);
+          let avg = 0;
+          for (let i = 0; i < data.length; i++) avg += data[i];
+          avg /= data.length;
+
+          if (avg > 38) {
+            triggerBounce();
+            const now = Date.now();
+            if (now - lastReply > 2600) {
+              lastReply = now;
+              const replies = [
+                "¡Te escucho! ¿Qué tal va todo?",
+                "¡Qué bonita voz! Dime qué hacemos.",
+                "¡Estoy atenta! ¿Jugamos o chateamos?"
+              ];
+              speakPhrase(replies[Math.floor(Math.random() * replies.length)]);
+            }
+          }
+          micRaf = requestAnimationFrame(tick);
+        };
+        micRaf = requestAnimationFrame(tick);
+      } catch (_) {
+        showToast("Permiso de micrófono denegado");
+      }
+    };
+
+    function stopMic() {
+      micActive = false;
+      if (micRaf) cancelAnimationFrame(micRaf);
+      if (micStream) {
+        micStream.getTracks().forEach((tr) => tr.stop());
+        micStream = null;
+      }
+      micBtn.classList.remove("active");
+      micBtn.textContent = "🎙️ Escuchar voz: OFF";
+    }
+
+    // Renderizado de interfaz
+    function renderStats() {
+      const { mood, hunger, clean, energy } = state.stats;
+      document.getElementById("moodPct").textContent = `${mood}%`;
+      document.getElementById("hungerPct").textContent = `${hunger}%`;
+      document.getElementById("cleanPct").textContent = `${clean}%`;
+      document.getElementById("energyPct").textContent = `${energy}%`;
+
+      document.getElementById("moodBar").style.width = `${mood}%`;
+      document.getElementById("hungerBar").style.width = `${hunger}%`;
+      document.getElementById("cleanBar").style.width = `${clean}%`;
+      document.getElementById("energyBar").style.width = `${energy}%`;
+      document.getElementById("coinsVal").textContent = state.coins;
+      document.getElementById("speechBubble").textContent = state.speech || "¡Hola!";
+    }
+
+    function renderRoomActions() {
+      document.querySelectorAll("[data-room]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.room === state.roomView);
+      });
+      const container = document.getElementById("roomActions");
+      container.innerHTML = "";
+      const list = ROOM_ACTIONS[state.roomView] || ROOM_ACTIONS.living;
+      list.forEach((act) => {
+        const b = document.createElement("button");
+        b.textContent = act.label;
+        b.onclick = act.run;
+        container.appendChild(b);
+      });
+    }
+
+    function renderSwatches() {
+      const box = document.getElementById("furSwatches");
+      box.innerHTML = "";
+      FUR_COLORS.forEach((c, idx) => {
+        const sw = document.createElement("button");
+        sw.className = "swatch" + (state.furIndex === idx ? " selected" : "");
+        sw.style.background = c.fur;
+        sw.title = c.name;
+        sw.onclick = () => {
+          state.furIndex = idx;
+          triggerBounce();
+          playChime(600 + idx * 35, 0.08, "sine");
+          saveAndBroadcast(`${playerName} cambió el color a ${c.name}`, `¡Me veo genial en ${c.name}!`);
+        };
+        box.appendChild(sw);
+      });
+
+      document.querySelectorAll("[data-expr]").forEach((btn) => {
+        btn.classList.toggle("active", state.expression === btn.dataset.expr);
+        btn.onclick = () => {
+          state.expression = btn.dataset.expr;
+          state.sleeping = false;
+          triggerBounce();
+          saveAndBroadcast(null, state.speech);
+        };
+      });
+    }
+
+    function renderDecor() {
+      const grid = document.getElementById("decorGrid");
+      grid.innerHTML = "";
+      DECOR_ITEMS.forEach((item) => {
+        const active = !!state.decor[item.id];
+        const row = document.createElement("div");
+        row.className = "decor-option";
+        row.innerHTML = `<span>${item.icon} ${item.label}</span>`;
+        const btn = document.createElement("button");
+        if (active) {
+          btn.textContent = "Puesto";
+          btn.className = "active";
+          btn.onclick = () => {
+            state.decor[item.id] = false;
+            saveAndBroadcast(`${playerName} guardó: ${item.label}`);
+          };
+        } else {
+          btn.textContent = `🪙 ${item.cost}`;
+          btn.onclick = () => {
+            if (state.coins < item.cost) {
+              showToast("Necesitas más monedas (juega o cuida a la conejita)");
+              return;
+            }
+            state.coins -= item.cost;
+            state.decor[item.id] = true;
+            triggerBounce();
+            saveAndBroadcast(`${playerName} colocó ${item.label}`, `¡Qué linda quedó la ${item.label.toLowerCase()}!`);
+          };
+        }
+        row.appendChild(btn);
+        grid.appendChild(row);
+      });
+    }
+
+    function renderFriends() {
+      prunePresence();
+      const listEl = document.getElementById("friendsList");
+      listEl.innerHTML = "";
+      const entries = Object.values(presence);
+      document.getElementById("onlineCount").textContent = `${entries.length} en línea`;
+      document.getElementById("statusSubtitle").textContent = `Casa "${currentRoom}" · Abierta 24/7 en vivo`;
+
+      entries.forEach((p) => {
+        const chip = document.createElement("span");
+        chip.className = "friend-chip online";
+        chip.textContent = `● ${p.name}`;
+        listEl.appendChild(chip);
+      });
+    }
+
+    function renderChatAndLogs() {
+      const feed = document.getElementById("chatFeed");
+      feed.innerHTML = "";
+      (state.messages || []).forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "msg" + (m.system ? " system" : "");
+        div.innerHTML = `<div class="msg-meta"><span>${escapeHtml(m.author)}</span><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div>`;
+        feed.appendChild(div);
+      });
+      feed.scrollTop = feed.scrollHeight;
+
+      const logEl = document.getElementById("activityLog");
+      logEl.innerHTML = "";
+      (state.logs || []).forEach((l) => {
+        const div = document.createElement("div");
+        div.className = "log-item";
+        div.innerHTML = `<span>${escapeHtml(l.text)}</span><span>${escapeHtml(l.time)}</span>`;
+        logEl.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+    }
+
+    function renderAll() {
+      renderStats();
+      renderRoomActions();
+      renderSwatches();
+      renderDecor();
+      renderFriends();
+      renderChatAndLogs();
+    }
+
+    // Eventos generales
+    document.querySelectorAll("[data-room]").forEach((btn) => {
+      btn.onclick = () => {
+        state.roomView = btn.dataset.room;
+        triggerBounce();
+        playChime(520, 0.07, "sine");
+        saveAndBroadcast(`${playerName} fue a ${btn.textContent.trim()}`);
+      };
+    });
+
+    document.getElementById("repeatBtn").onclick = () => {
+      triggerBounce();
+      speakPhrase(state.speech || "¡Hola! Repito lo que me digas.");
+    };
+
+    const soundBtn = document.getElementById("soundToggleBtn");
+    soundBtn.onclick = () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊 Voz y sonidos: ON" : "🔇 Voz y sonidos: OFF";
+    };
+
+    document.getElementById("coinsBtn").onclick = () => {
+      applyCare({ coins: 10, mood: 3, say: "¡Un regalito de +10 monedas para la casa!" });
+    };
+
+    // Nombre, código de casa e invitación
+    const nameInput = document.getElementById("playerNameInput");
+    const roomInput = document.getElementById("roomCodeInput");
+    nameInput.value = playerName;
+    roomInput.value = currentRoom;
+
+    document.getElementById("joinRoomBtn").onclick = () => {
+      const cleanName = (nameInput.value || "Amiga/o").trim().slice(0, 18);
+      const cleanRoom = (roomInput.value || "CONEJITA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "CONEJITA-247";
+      playerName = cleanName;
+      localStorage.setItem("bunny_player_name", playerName);
+
+      if (cleanRoom !== currentRoom) {
+        currentRoom = cleanRoom;
+        roomInput.value = currentRoom;
+        state = loadRoomState(currentRoom);
+        attachChannel(currentRoom);
+        presence = {};
+        const url = new URL(window.location.href);
+        url.searchParams.set("casa", currentRoom);
+        window.history.replaceState({}, "", url);
+      }
+      pingPresence();
+      saveAndBroadcast(`${playerName} se conectó a la casa "${currentRoom}"`);
+      showToast(`Conectada a la casa ${currentRoom}`);
+    };
+
+    document.getElementById("copyInviteBtn").onclick = () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("casa", currentRoom);
+      const link = url.toString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast("Enlace de la casa copiado")).catch(() => showToast(link));
+      } else {
+        showToast(link);
+      }
+    };
+
+    // Chat en vivo y reacciones rápidas
+    function sendMessage(text) {
+      const trimmed = (text || "").trim();
+      if (!trimmed) return;
+      state.messages = [...(state.messages || []), {
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        author: playerName,
+        text: trimmed,
+        time: nowTime(),
+        system: false
+      }].slice(-50);
+      playChime(700, 0.06, "sine");
+      saveAndBroadcast(null, state.speech);
+    }
+
+    document.getElementById("chatForm").onsubmit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      sendMessage(input.value);
+      input.value = "";
+    };
+
+    document.querySelectorAll("[data-quick]").forEach((btn) => {
+      btn.onclick = () => sendMessage(btn.dataset.quick);
+    });
+
+    // Ritmo suave continuo 24/7 (bajita de necesidades gradual y latido de presencia)
+    setInterval(() => {
+      if (!state.sleeping) {
+        state.stats.hunger = clampStat(state.stats.hunger - 1);
+        state.stats.energy = clampStat(state.stats.energy - 1);
+      } else {
+        state.stats.energy = clampStat(state.stats.energy + 3);
+      }
+      state.stats.mood = clampStat(state.stats.mood - 1);
+      try {
+        localStorage.setItem(storageKey(currentRoom), JSON.stringify({ ...state, updatedAt: Date.now() }));
+      } catch (_) {}
+      renderStats();
+      pingPresence();
+    }, 8000);
+
+    pingPresence();
+    renderAll();
+  </script>
+</body>
+</html>
