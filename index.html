@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bunny Angela Live 24/7 — Casa Compartida de Conejita</title>
+  <title>Luna &amp; Co. — Casa Musical 24/7 de Conejita</title>
   <style>
     :root {
-      --bg: #17121e;
-      --panel: #231b2e;
-      --panel-2: #2c223a;
-      --ink: #fbf6ff;
-      --muted: #c2b4d6;
-      --accent: #f29bc1;
-      --accent-2: #9ce0d4;
-      --gold: #f6cf78;
-      --danger: #f07d8e;
-      --border: rgba(242, 155, 193, 0.24);
-      --shadow: 0 22px 60px rgba(8, 5, 14, 0.55);
+      --bg: #140f1d;
+      --panel: #20182e;
+      --panel-2: #2a203c;
+      --panel-3: #35284c;
+      --ink: #fdf8ff;
+      --muted: #c4b5dc;
+      --rose: #ff8ec2;
+      --rose-deep: #d95b96;
+      --mint: #8ae5d4;
+      --gold: #ffd176;
+      --lilac: #b996ff;
+      --border: rgba(255, 142, 194, 0.25);
+      --shadow: 0 24px 65px rgba(6, 3, 12, 0.62);
     }
 
     * { box-sizing: border-box; }
@@ -24,26 +26,28 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 10%, rgba(242, 155, 193, 0.14), transparent 42%),
-        radial-gradient(circle at 85% 15%, rgba(156, 224, 212, 0.12), transparent 45%),
-        linear-gradient(180deg, #15101c, var(--bg));
+        radial-gradient(circle at 12% 8%, rgba(255, 142, 194, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(138, 229, 212, 0.13), transparent 44%),
+        radial-gradient(circle at 50% 100%, rgba(185, 150, 255, 0.12), transparent 50%),
+        linear-gradient(180deg, #120d1a, var(--bg));
       color: var(--ink);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      padding: 16px;
+      padding: 14px;
     }
 
     .app {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .topbar {
-      background: var(--panel);
+      background: rgba(32, 24, 46, 0.92);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 18px;
+      border-radius: 22px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -58,22 +62,24 @@
       gap: 12px;
     }
 
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #b88cff);
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--rose), var(--lilac));
       display: grid;
       place-items: center;
-      font-weight: 800;
-      color: #181022;
-      font-size: 18px;
-      box-shadow: 0 8px 20px rgba(242, 155, 193, 0.3);
+      font-weight: 900;
+      color: #190e26;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      box-shadow: 0 10px 24px rgba(255, 142, 194, 0.34);
     }
 
     .brand h1 {
       margin: 0;
       font-size: 18px;
+      font-weight: 800;
       letter-spacing: -0.01em;
     }
 
@@ -83,15 +89,15 @@
       color: var(--muted);
     }
 
-    .live-pill {
+    .live-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(156, 224, 212, 0.12);
-      border: 1px solid rgba(156, 224, 212, 0.35);
-      color: var(--accent-2);
+      background: rgba(138, 229, 212, 0.12);
+      border: 1px solid rgba(138, 229, 212, 0.35);
+      color: var(--mint);
       font-size: 12px;
       font-weight: 700;
     }
@@ -100,8 +106,8 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 10px var(--accent-2);
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
       animation: pulse 1.6s infinite;
     }
 
@@ -110,7 +116,7 @@
       50% { transform: scale(1.35); opacity: 0.65; }
     }
 
-    .top-actions {
+    .top-controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -123,110 +129,135 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     button:hover {
-      border-color: var(--accent);
-      background: rgba(242, 155, 193, 0.16);
+      border-color: var(--rose);
+      background: rgba(255, 142, 194, 0.16);
       transform: translateY(-1px);
     }
 
     button:active { transform: translateY(0) scale(0.98); }
 
     button.active {
-      background: var(--accent);
-      color: #191124;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--rose), #f7a6d0);
+      color: #1a0f26;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255, 142, 194, 0.28);
     }
 
-    button.gold-btn {
-      background: linear-gradient(135deg, var(--gold), #f3a66f);
-      color: #1c1308;
+    button.mint-active {
+      background: linear-gradient(135deg, var(--mint), #b8f5ea);
+      color: #0e2422;
+      border-color: transparent;
+    }
+
+    button.gold-pill {
+      background: linear-gradient(135deg, var(--gold), #ffaa6b);
+      color: #1f1406;
       border: none;
     }
 
-    .main-grid {
+    .layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.62fr) minmax(320px, 1fr);
+      gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 920px) {
-      .main-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
     }
 
-    .stage-card {
-      background: var(--panel);
+    .card {
+      background: rgba(32, 24, 46, 0.94);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: var(--shadow);
       display: grid;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .room-tabs {
+    .rooms-bar {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .stats-bar {
+    .rooms-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .time-chip {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 209, 118, 0.1);
+      border: 1px solid rgba(255, 209, 118, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .meters {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
-    @media (max-width: 580px) {
-      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 600px) {
+      .meters { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .stat {
+    .meter-box {
       background: var(--panel-2);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 14px;
-      padding: 9px 11px;
+      padding: 8px 11px;
     }
 
-    .stat-head {
+    .meter-top {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
+      font-weight: 800;
       color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
+      margin-bottom: 5px;
     }
 
-    .meter {
+    .bar {
       height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
-    .meter > span {
+    .bar > i {
       display: block;
       height: 100%;
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
-    .canvas-wrap {
+    .stage-box {
       position: relative;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #120d19;
+      background: #100b18;
       aspect-ratio: 16 / 10;
-      min-height: 310px;
+      min-height: 330px;
     }
 
-    #worldCanvas {
+    #stageCanvas {
       width: 100%;
       height: 100%;
       display: block;
@@ -234,48 +265,66 @@
       touch-action: none;
     }
 
-    .bubble-speech {
+    .speech-overlay {
       position: absolute;
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(25, 18, 36, 0.9);
-      border: 1px solid var(--accent);
+      max-width: 88%;
+      background: rgba(22, 15, 34, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--rose);
       color: var(--ink);
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
-      max-width: 88%;
+      font-weight: 700;
       text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       pointer-events: none;
-      backdrop-filter: blur(6px);
     }
 
-    .action-dock {
+    .scene-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      background: rgba(16, 11, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .dock {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
     }
 
-    .subpanel {
+    .subcard {
       background: var(--panel-2);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 16px;
-      padding: 14px;
+      padding: 13px;
       display: grid;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .subpanel h2 {
+    .subcard h2 {
       margin: 0;
-      font-size: 14px;
-      letter-spacing: 0.01em;
-      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .swatch-row {
+    .swatches {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -287,177 +336,172 @@
       height: 30px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
       padding: 0;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
     }
 
     .swatch.selected {
-      transform: scale(1.15);
+      transform: scale(1.16);
       border-color: #ffffff;
-      box-shadow: 0 0 0 2px var(--accent);
+      box-shadow: 0 0 0 2px var(--rose);
     }
 
-    .decor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 8px;
-    }
-
-    .decor-option {
+    .row-wrap {
       display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       align-items: center;
-      justify-content: space-between;
+    }
+
+    .decor-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
+    }
+
+    .decor-item {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
+      font-weight: 600;
     }
 
-    .side-col {
+    .story-box {
+      background: rgba(185, 150, 255, 0.08);
+      border: 1px solid rgba(185, 150, 255, 0.24);
+      border-radius: 14px;
+      padding: 11px 13px;
       display: grid;
-      gap: 16px;
+      gap: 8px;
     }
 
-    .side-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 12px;
+    .story-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--lilac);
     }
 
-    .side-card h2 {
+    .story-copy {
       margin: 0;
-      font-size: 15px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .side h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .room-code-box {
+    .connect-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
     input[type="text"] {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--ink);
       border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 13px;
+      padding: 8px 11px;
+      font-size: 12.5px;
       outline: none;
     }
 
     input[type="text"]:focus {
-      border-color: var(--accent);
+      border-color: var(--rose);
     }
 
-    .friends-list {
+    .friends {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .friend-chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
     }
 
-    .friend-chip.online {
-      border-color: rgba(156, 224, 212, 0.45);
-      color: var(--accent-2);
+    .friend-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(138, 229, 212, 0.1);
+      border: 1px solid rgba(138, 229, 212, 0.34);
+      color: var(--mint);
     }
 
-    .chat-feed {
-      max-height: 250px;
+    .mission-item {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .mission-item.done {
+      border-color: rgba(138, 229, 212, 0.35);
+      background: rgba(138, 229, 212, 0.07);
+    }
+
+    .chat-box {
+      max-height: 230px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
-      padding-right: 4px;
+      padding-right: 3px;
     }
 
-    .msg {
+    .chat-msg {
       background: var(--panel-2);
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 13px;
-      padding: 9px 12px;
-      font-size: 13px;
+      padding: 8px 11px;
+      font-size: 12.5px;
       line-height: 1.4;
     }
 
-    .msg.system {
-      background: rgba(156, 224, 212, 0.08);
-      border-color: rgba(156, 224, 212, 0.22);
-      color: var(--accent-2);
-      font-size: 12px;
+    .chat-msg.sys {
+      background: rgba(138, 229, 212, 0.08);
+      border-color: rgba(138, 229, 212, 0.22);
+      color: var(--mint);
+      font-size: 11.5px;
     }
 
-    .msg-meta {
+    .chat-head {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10.5px;
+      font-weight: 800;
       color: var(--muted);
       margin-bottom: 3px;
-      font-weight: 700;
     }
 
-    .quick-reactions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .quick-reactions button {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 999px;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .activity-log {
-      max-height: 170px;
-      overflow-y: auto;
-      display: grid;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .log-item {
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .hint-text {
-      font-size: 12px;
+    .small-note {
+      margin: 0;
+      font-size: 11.5px;
       color: var(--muted);
       line-height: 1.45;
-      margin: 0;
     }
 
     .toast {
@@ -465,16 +509,16 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: var(--panel-2);
+      background: var(--panel-3);
       color: var(--ink);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--rose);
       padding: 9px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 40;
       box-shadow: var(--shadow);
     }
@@ -489,117 +533,135 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">BA</div>
+        <div class="brand-logo">L&amp;C</div>
         <div>
-          <h1>Bunny Angela Live 24/7</h1>
-          <p id="statusSubtitle">Casa compartida de la conejita · Sincronizada en vivo entre pestañas y amigos</p>
+          <h1>Luna &amp; Co. — Casa Musical 24/7</h1>
+          <p id="headerSub">Luna · Conejita cantante, historia en vivo y casa compartida 24/7</p>
         </div>
       </div>
 
-      <div class="top-actions">
-        <span class="live-pill"><span class="live-dot"></span> 24/7 EN VIVO</span>
-        <button id="coinsBtn" class="gold-btn">🪙 <span id="coinsVal">120</span></button>
-        <button id="soundToggleBtn">🔊 Voz y sonidos: ON</button>
-        <button id="micToggleBtn">🎙️ Escuchar voz: OFF</button>
+      <div class="top-controls">
+        <span class="live-badge"><span class="live-dot"></span> 24/7 EN VIVO</span>
+        <button id="coinsBtn" class="gold-pill">🪙 <span id="coinsCount">160</span></button>
+        <button id="musicBtn" class="mint-active">🎵 Música: ON</button>
+        <button id="voiceBtn" class="active">🗣️ Voz: ON</button>
+        <button id="micBtn">🎙️ Escuchar: OFF</button>
       </div>
     </header>
 
-    <div class="main-grid">
+    <div class="layout">
       <!-- ESCENARIO PRINCIPAL -->
-      <section class="stage-card">
-        <div class="room-tabs" role="tablist" aria-label="Habitaciones de la casa">
-          <button class="active" data-room="living">🛋️ Sala</button>
-          <button data-room="kitchen">🍓 Cocina</button>
-          <button data-room="bath">🛁 Baño</button>
-          <button data-room="bedroom">🌙 Cuarto</button>
+      <section class="card">
+        <div class="rooms-bar">
+          <div class="rooms-group" role="tablist" aria-label="Habitaciones">
+            <button class="active" data-room="studio">🎤 Estudio Pop</button>
+            <button data-room="lounge">🛋️ Sala Velvet</button>
+            <button data-room="kitchen">🍓 Cocina Dulce</button>
+            <button data-room="spa">🛁 Baño Burbuja</button>
+            <button data-room="bedroom">🌙 Cuarto Estelar</button>
+          </div>
+          <span class="time-chip" id="liveClock">00:00 · Ambiente</span>
         </div>
 
-        <div class="stats-bar">
-          <div class="stat">
-            <div class="stat-head"><span>Ánimo</span><span id="moodPct">85%</span></div>
-            <div class="meter"><span id="moodBar" style="width:85%; background:#f29bc1;"></span></div>
+        <div class="meters">
+          <div class="meter-box">
+            <div class="meter-top"><span>Ánimo</span><span id="statMood">88%</span></div>
+            <div class="bar"><i id="barMood" style="width:88%; background:linear-gradient(90deg,#ff8ec2,#ffc2df);"></i></div>
           </div>
-          <div class="stat">
-            <div class="stat-head"><span>Hambre</span><span id="hungerPct">70%</span></div>
-            <div class="meter"><span id="hungerBar" style="width:70%; background:#f6cf78;"></span></div>
+          <div class="meter-box">
+            <div class="meter-top"><span>Hambre</span><span id="statHunger">74%</span></div>
+            <div class="bar"><i id="barHunger" style="width:74%; background:linear-gradient(90deg,#ffd176,#ff9f68);"></i></div>
           </div>
-          <div class="stat">
-            <div class="stat-head"><span>Limpieza</span><span id="cleanPct">80%</span></div>
-            <div class="meter"><span id="cleanBar" style="width:80%; background:#9ce0d4;"></span></div>
+          <div class="meter-box">
+            <div class="meter-top"><span>Limpieza</span><span id="statClean">82%</span></div>
+            <div class="bar"><i id="barClean" style="width:82%; background:linear-gradient(90deg,#8ae5d4,#65c6f7);"></i></div>
           </div>
-          <div class="stat">
-            <div class="stat-head"><span>Energía</span><span id="energyPct">75%</span></div>
-            <div class="meter"><span id="energyBar" style="width:75%; background:#b88cff;"></span></div>
-          </div>
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="worldCanvas" width="960" height="600"></canvas>
-          <div class="bubble-speech" id="speechBubble">¡Hola! Tócame, cámbia de color o invitemos a tus amigos a la casa 24/7.</div>
-        </div>
-
-        <div class="action-dock" id="roomActions"></div>
-
-        <!-- PERSONALIZACIÓN DE LA CONEJITA Y COSAS DE LA CASA -->
-        <div class="subpanel">
-          <h2>🎨 Color de la conejita y expresión</h2>
-          <div class="swatch-row" id="furSwatches"></div>
-          <div class="swatch-row">
-            <button data-expr="happy" class="active">😊 Feliz</button>
-            <button data-expr="wink">😉 Guiño</button>
-            <button data-expr="surprised">😮 Sorpresa</button>
-            <button data-expr="sleepy">😌 Mimosa</button>
-            <button id="repeatBtn">🗣️ Repetir frase</button>
+          <div class="meter-box">
+            <div class="meter-top"><span>Energía</span><span id="statEnergy">80%</span></div>
+            <div class="bar"><i id="barEnergy" style="width:80%; background:linear-gradient(90deg,#b996ff,#e0aaff);"></i></div>
           </div>
         </div>
 
-        <div class="subpanel">
-          <h2>🏡 Cosas de la casa (decoración en vivo)</h2>
-          <div class="decor-grid" id="decorGrid"></div>
-          <p class="hint-text">Tip: Toca directamente a la conejita para darle cariño/cosquillas, o toca los objetos de cada habitación (como la bañera, la comida, la lámpara o el sofá) para interactuar.</p>
+        <div class="stage-box">
+          <canvas id="stageCanvas" width="960" height="600"></canvas>
+          <div class="speech-overlay" id="speechOverlay">¡Hola! Soy Luna. Cantemos, cambiemos de look o sigamos nuestra historia 24/7.</div>
+          <div class="scene-caption" id="sceneCaption">Toca orejas, mejillas, lazo o a Luna para ver reacciones</div>
+        </div>
+
+        <div class="dock" id="roomActions"></div>
+
+        <!-- ESTILO, VOZ Y MÚSICA -->
+        <div class="subcard">
+          <h2>
+            <span>✨ Estilo de Luna, poses y música</span>
+            <span id="furLabel" style="font-size:11.5px; color:var(--mint);">Rosa Glamour</span>
+          </h2>
+          <div class="swatches" id="furSwatches"></div>
+          <div class="row-wrap">
+            <button data-pose="star" class="active">🌟 Diva Pop</button>
+            <button data-pose="shy">🌸 Dulce</button>
+            <button data-pose="wink">😉 Coqueta</button>
+            <button data-pose="wow">😮 Sorpresa</button>
+            <button id="singBtn">🎶 Cantar melodía</button>
+            <button id="repeatBtn">🔁 Repetir frase</button>
+          </div>
+        </div>
+
+        <!-- DECORACIÓN DE LA CASA -->
+        <div class="subcard">
+          <h2><span>🏡 Decoración en vivo de la casa</span></h2>
+          <div class="decor-list" id="decorList"></div>
+        </div>
+
+        <!-- HISTORIA INTERACTIVA CONTINUA -->
+        <div class="subcard">
+          <h2>
+            <span>📖 Historia de la Casa de Luna</span>
+            <span id="chapterBadge" style="font-size:11.5px; color:var(--lilac);">Cap. 1</span>
+          </h2>
+          <div class="story-box">
+            <div class="story-title" id="storyTitle">La llave del escenario oculto</div>
+            <p class="story-copy" id="storyText">Cuando abrieron las puertas de esta casa abandonada, Luna encontró una partitura dorada detrás del espejo y un mensaje: «La música vuelve a encender cada cuarto cuando cuidan el lugar juntos».</p>
+            <div class="row-wrap" id="storyChoices"></div>
+          </div>
         </div>
       </section>
 
-      <!-- COLUMNA DERECHA: SALA 24/7, AMIGOS, CHAT Y BITÁCORA -->
-      <aside class="side-col">
-        <div class="side-card">
+      <!-- COLUMNA LATERAL: AMIGOS 24/7, MISIONES Y CHAT -->
+      <aside class="side">
+        <div class="card">
           <h2>
-            <span>👥 Sala 24/7 y Amigos</span>
-            <span id="onlineCount" style="font-size:12px; color:var(--accent-2);">1 en línea</span>
+            <span>👯 Amigos y Casa 24/7</span>
+            <span id="onlineBadge" style="font-size:11.5px; color:var(--mint);">1 en casa</span>
           </h2>
-
-          <div class="room-code-box">
-            <input type="text" id="playerNameInput" placeholder="Tu nombre..." maxlength="18" />
-            <input type="text" id="roomCodeInput" placeholder="Código de casa" maxlength="16" />
-            <button id="joinRoomBtn" class="active">Conectar</button>
-            <button id="copyInviteBtn" title="Copiar enlace de la sala">🔗 Invitar</button>
+          <div class="connect-row">
+            <input type="text" id="nameInput" placeholder="Tu nombre" maxlength="18" />
+            <input type="text" id="codeInput" placeholder="Código de casa" maxlength="16" />
+            <button id="connectBtn" class="active">Entrar</button>
+            <button id="shareBtn" title="Copiar enlace de la casa">🔗</button>
           </div>
-
-          <div class="friends-list" id="friendsList"></div>
-          <p class="hint-text">Abre este mismo archivo en otra pestaña o dispositivo con el <strong>mismo código de casa</strong> (o comparte el enlace) para ver cambios de color, cuidados, decoración y chat en tiempo real.</p>
+          <div class="friends" id="friendsTags"></div>
+          <p class="small-note">Comparte el enlace o usa el mismo <strong>código de casa</strong> en otra pestaña/dispositivo para sincronizar cambios, historia y chat.</p>
         </div>
 
-        <div class="side-card">
-          <h2><span>💬 Chat en vivo con amigos</span></h2>
+        <div class="card">
+          <h2><span>🎯 Misiones del día</span></h2>
+          <div id="missionsBox" style="display:grid; gap:7px;"></div>
+        </div>
 
-          <div class="quick-reactions" id="quickReactions">
-            <button data-quick="¡Mira qué linda quedó hoy! ✨">¡Mira qué linda! ✨</button>
-            <button data-quick="¡Le toca baño de burbujas! 🛁">¡Baño de burbujas! 🛁</button>
-            <button data-quick="¡Tiene hambre, denle algo rico! 🍓">¡Tiene hambre! 🍓</button>
-            <button data-quick="¡Qué color tan bonito le pusiste! 🎨">¡Qué color! 🎨</button>
+        <div class="card">
+          <h2><span>💬 Chat en vivo</span></h2>
+          <div class="row-wrap" id="quickChips">
+            <button data-q="¡Qué temazo se armó! 🎶">¡Qué temazo! 🎶</button>
+            <button data-q="¡A comer algo rico! 🍓">¡A comer! 🍓</button>
+            <button data-q="¡Hora de burbujas! 🛁">¡Burbujas! 🛁</button>
+            <button data-q="¡Me encanta este look! ✨">¡Qué look! ✨</button>
           </div>
-
-          <div class="chat-feed" id="chatFeed"></div>
-
-          <form class="chat-form" id="chatForm">
-            <input type="text" id="chatInput" placeholder="Escribe un mensaje a la casa..." maxlength="180" autocomplete="off" />
+          <div class="chat-box" id="chatBox"></div>
+          <form class="connect-row" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Escribe algo para Luna y tus amigos..." maxlength="180" autocomplete="off" />
             <button type="submit" class="active">Enviar</button>
           </form>
-        </div>
-
-        <div class="side-card">
-          <h2><span>🕒 Actividad 24/7 en la casa</span></h2>
-          <div class="activity-log" id="activityLog"></div>
         </div>
       </aside>
     </div>
@@ -608,367 +670,481 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const FUR_COLORS = [
-      { name: "Nieve Perla", fur: "#fff7fb", inner: "#f5b8d0", cheek: "#ff9ec4" },
-      { name: "Rosa Ángela", fur: "#ffd6e7", inner: "#f48fb1", cheek: "#ff7aa8" },
-      { name: "Lavanda Suave", fur: "#e5d7ff", inner: "#c39ef7", cheek: "#e49be8" },
-      { name: "Menta Dulce", fur: "#d2f7ee", inner: "#7cd6c4", cheek: "#ff9fc2" },
-      { name: "Durazno Cálido", fur: "#ffe1c6", inner: "#f7a97e", cheek: "#ff8c94" },
-      { name: "Cielo Pastel", fur: "#d4ecff", inner: "#8cc4f2", cheek: "#ffa6c9" },
-      { name: "Caramelo Suave", fur: "#ebd0b5", inner: "#d49b72", cheek: "#f28d9f" },
-      { name: "Medianoche Lila", fur: "#4b3f6b", inner: "#9e7bc9", cheek: "#e87ea8" }
+    const FURS = [
+      { name: "Rosa Glamour", coat: "#ffd6ea", shade: "#f3b3d3", ear: "#ff85be", cheek: "#ff69ad" },
+      { name: "Perla Nieve", coat: "#fff9fc", shade: "#e6d8e8", ear: "#f5a9cc", cheek: "#ff88ba" },
+      { name: "Lila Estelar", coat: "#e8d8ff", shade: "#cbb3f5", ear: "#b488ff", cheek: "#e38be6" },
+      { name: "Menta Brisa", coat: "#d4faef", shade: "#aee8d8", ear: "#64d8be", cheek: "#ff92be" },
+      { name: "Durazno Sol", coat: "#ffe2c7", shade: "#f5c298", ear: "#ff9d6c", cheek: "#ff7e8d" },
+      { name: "Cielo Pastel", coat: "#d8eeff", shade: "#b3d5f5", ear: "#77b8f5", cheek: "#ff99c4" },
+      { name: "Moka Suave", coat: "#e8cbb4", shade: "#cfa98c", ear: "#c7855c", cheek: "#eb839b" },
+      { name: "Noche Terciopelo", coat: "#473766", shade: "#33264d", ear: "#a978ff", cheek: "#ff7ab8" }
     ];
 
-    const DECOR_ITEMS = [
-      { id: "rug", label: "Alfombra mullida", cost: 25, icon: "🧶" },
-      { id: "lamp", label: "Lámpara de estrellas", cost: 35, icon: "✨" },
-      { id: "plant", label: "Maceta de flores", cost: 30, icon: "🌸" },
-      { id: "frame", label: "Cuadro de amigas", cost: 40, icon: "🖼️" }
+    const DECOR = [
+      { id: "neon", label: "Luces de escenario", cost: 30, icon: "🌈" },
+      { id: "rug", label: "Tapete de felpa", cost: 25, icon: "🩷" },
+      { id: "plant", label: "Jardín de cristal", cost: 35, icon: "🌿" },
+      { id: "poster", label: "Póster de gira", cost: 40, icon: "🎟️" }
     ];
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialRoom = (urlParams.get("casa") || "CONEJITA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "CONEJITA-247";
-    const clientId = "u_" + Math.random().toString(36).slice(2, 9);
+    const STORY_NODES = {
+      s1: {
+        chapter: "Cap. 1",
+        title: "La llave del escenario oculto",
+        text: "Al abrir las puertas de esta casa, Luna encontró una partitura dorada detrás del espejo y una nota: «La música vuelve a encender cada cuarto cuando cuidan el lugar juntos».",
+        choices: [
+          { label: "Probar el micrófono con una melodía", next: "s2", reward: 15, say: "¡Primera nota del regreso! Qué vibra tan linda." },
+          { label: "Explorar el rincón de secretos de la casa", next: "s3", reward: 15, say: "¡Aquí huele a aventura y recuerdos guardados!" }
+        ]
+      },
+      s2: {
+        chapter: "Cap. 2A",
+        title: "El eco de las estrellas",
+        text: "Apenas sonó el acorde, las luces del estudio brillaron más fuerte. Luna descubrió que cada habitación tiene su propio ritmo si la visitas y la cuidas.",
+        choices: [
+          { label: "Preparar un show para tus amigos", next: "s4", reward: 20, say: "¡Todos invitados al escenario de la casa!" },
+          { label: "Volver al inicio de la historia", next: "s1", reward: 5, say: "¡Empecemos otra vuelta de la historia!" }
+        ]
+      },
+      s3: {
+        chapter: "Cap. 2B",
+        title: "La nota de la antigua dueña",
+        text: "Entre cintas de casete y recetas de fresas, apareció un recado: «Guarden su color favorito y no dejen que se apague la risa».",
+        choices: [
+          { label: "Celebrar con dulces y música", next: "s4", reward: 20, say: "¡Fiesta de fresas y buen ánimo en la casa!" },
+          { label: "Volver al inicio de la historia", next: "s1", reward: 5, say: "¡A ver qué pasa si elegimos distinto!" }
+        ]
+      },
+      s4: {
+        chapter: "Cap. 3",
+        title: "Hogar encendido 24/7",
+        text: "Con la casa decorada, la música sonando y tus amigos conectados, el escenario ya no está vacío: se convirtió en su punto de encuentro.",
+        choices: [
+          { label: "Iniciar un nuevo capítulo", next: "s1", reward: 25, say: "¡Nueva temporada en la casa de Luna!" }
+        ]
+      }
+    };
 
-    function storageKey(room) {
-      return `bunny_angela_live_247_${room}`;
+    const params = new URLSearchParams(window.location.search);
+    const initialCode = (params.get("casa") || "LUNA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "LUNA-247";
+    const myId = "peer_" + Math.random().toString(36).slice(2, 9);
+
+    function roomStorageKey(code) {
+      return `luna_co_world_247_${code}`;
     }
 
-    function defaultState(room) {
+    function nowLabel() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function createDefaultWorld(code) {
       return {
-        room,
+        code,
         updatedAt: Date.now(),
-        coins: 120,
-        roomView: "living",
-        furIndex: 1,
-        expression: "happy",
-        speech: "¡Hola! Bienvenidos a nuestra casa 24/7.",
-        stats: { mood: 85, hunger: 72, clean: 80, energy: 78 },
-        decor: { rug: true, lamp: true, plant: true, frame: false },
-        bubbles: [],
+        coins: 160,
+        room: "studio",
+        furIndex: 0,
+        pose: "star",
+        speech: "¡Hola! Soy Luna. Cantemos, cambiemos de look o sigamos nuestra historia 24/7.",
+        stats: { mood: 88, hunger: 74, clean: 82, energy: 80 },
+        decor: { neon: true, rug: true, plant: true, poster: false },
+        storyId: "s1",
         foam: 0,
         sleeping: false,
+        singingUntil: 0,
+        particles: [],
+        missions: { pet: false, feed: false, bath: false, style: false },
         messages: [
-          { id: "m1", author: "Conejita", text: "¡Esta casa está abierta 24/7! Cambia mi color, decora o chatea con tus amigos.", time: nowTime(), system: true }
-        ],
-        logs: [
-          { id: "l1", text: "Casa 24/7 iniciada", time: nowTime() }
+          { id: "init1", author: "Luna", text: "¡Bienvenidos a Luna & Co.! Toca mis orejas o mejillas, pon música o chatea aquí 24/7.", time: nowLabel(), sys: true }
         ]
       };
     }
 
-    function nowTime() {
-      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
+    let currentCode = initialCode;
+    let myName = localStorage.getItem("luna_co_name") || "Tú";
+    let world = loadWorld(currentCode);
 
-    let currentRoom = initialRoom;
-    let playerName = localStorage.getItem("bunny_player_name") || "Tú";
-    let state = loadRoomState(currentRoom);
-    let soundEnabled = true;
-    let micActive = false;
-    let micStream = null;
-    let micRaf = null;
+    let musicOn = true;
+    let voiceOn = true;
+    let micOn = false;
     let audioCtx = null;
+    let musicTimer = null;
+    let micStream = null;
+    let micLoopId = null;
 
-    // Presencia de amigos en la misma sala
-    let presence = {};
-    presence[clientId] = { name: playerName, lastSeen: Date.now() };
+    let onlinePeers = {};
+    onlinePeers[myId] = { name: myName, seen: Date.now() };
 
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(`bunny_live_${currentRoom}`) : null;
-    let activeChannel = channel;
+    let bc = ("BroadcastChannel" in window) ? new BroadcastChannel(`luna_co_bc_${currentCode}`) : null;
 
-    function loadRoomState(room) {
+    function loadWorld(code) {
       try {
-        const raw = localStorage.getItem(storageKey(room));
+        const raw = localStorage.getItem(roomStorageKey(code));
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...defaultState(room), ...parsed, stats: { ...defaultState(room).stats, ...(parsed.stats || {}) }, decor: { ...defaultState(room).decor, ...(parsed.decor || {}) } };
+          return {
+            ...createDefaultWorld(code),
+            ...parsed,
+            stats: { ...createDefaultWorld(code).stats, ...(parsed.stats || {}) },
+            decor: { ...createDefaultWorld(code).decor, ...(parsed.decor || {}) },
+            missions: { ...createDefaultWorld(code).missions, ...(parsed.missions || {}) }
+          };
         }
       } catch (_) {}
-      return defaultState(room);
+      return createDefaultWorld(code);
     }
 
-    function saveAndBroadcast(logText = null, speakText = null) {
-      if (speakText) state.speech = speakText;
-      if (logText) {
-        state.logs = [{ id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), text: logText, time: nowTime() }, ...(state.logs || [])].slice(0, 25);
-      }
-      state.updatedAt = Date.now();
+    function syncWorld(speakLine = null) {
+      if (speakLine) world.speech = speakLine;
+      world.updatedAt = Date.now();
       try {
-        localStorage.setItem(storageKey(currentRoom), JSON.stringify(state));
+        localStorage.setItem(roomStorageKey(currentCode), JSON.stringify(world));
       } catch (_) {}
-
-      if (activeChannel) {
-        activeChannel.postMessage({ type: "STATE_SYNC", sender: clientId, state });
+      if (bc) {
+        bc.postMessage({ type: "WORLD_UPDATE", from: myId, world });
       }
-      renderAll();
+      refreshUI();
     }
 
-    function pingPresence() {
-      presence[clientId] = { name: playerName, lastSeen: Date.now() };
-      prunePresence();
-      if (activeChannel) {
-        activeChannel.postMessage({ type: "PRESENCE", sender: clientId, name: playerName, ts: Date.now() });
-      }
-      renderFriends();
-    }
-
-    function prunePresence() {
-      const cutoff = Date.now() - 12000;
-      for (const id of Object.keys(presence)) {
-        if (presence[id].lastSeen < cutoff) delete presence[id];
-      }
-    }
-
-    function attachChannel(room) {
-      if (activeChannel) activeChannel.close();
-      activeChannel = ("BroadcastChannel" in window) ? new BroadcastChannel(`bunny_live_${room}`) : null;
-      if (!activeChannel) return;
-
-      activeChannel.onmessage = (ev) => {
-        const data = ev.data;
-        if (!data || data.sender === clientId) return;
-        if (data.type === "PRESENCE") {
-          presence[data.sender] = { name: data.name || "Amiga/o", lastSeen: Date.now() };
-          prunePresence();
-          renderFriends();
-        } else if (data.type === "STATE_SYNC" && data.state) {
-          if ((data.state.updatedAt || 0) >= (state.updatedAt || 0)) {
-            state = data.state;
-            renderAll();
+    function bindBroadcast(code) {
+      if (bc) bc.close();
+      bc = ("BroadcastChannel" in window) ? new BroadcastChannel(`luna_co_bc_${code}`) : null;
+      if (!bc) return;
+      bc.onmessage = (ev) => {
+        const msg = ev.data;
+        if (!msg || msg.from === myId) return;
+        if (msg.type === "PRESENCE") {
+          onlinePeers[msg.from] = { name: msg.name || "Amiga/o", seen: Date.now() };
+          cleanPeers();
+          renderPeers();
+        } else if (msg.type === "WORLD_UPDATE" && msg.world) {
+          if ((msg.world.updatedAt || 0) >= (world.updatedAt || 0)) {
+            world = msg.world;
+            refreshUI();
           }
         }
       };
     }
 
     window.addEventListener("storage", (ev) => {
-      if (ev.key === storageKey(currentRoom) && ev.newValue) {
+      if (ev.key === roomStorageKey(currentCode) && ev.newValue) {
         try {
           const incoming = JSON.parse(ev.newValue);
-          if ((incoming.updatedAt || 0) >= (state.updatedAt || 0)) {
-            state = incoming;
-            renderAll();
+          if ((incoming.updatedAt || 0) >= (world.updatedAt || 0)) {
+            world = incoming;
+            refreshUI();
           }
         } catch (_) {}
       }
     });
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    function cleanPeers() {
+      const cut = Date.now() - 12000;
+      for (const k of Object.keys(onlinePeers)) {
+        if (onlinePeers[k].seen < cut) delete onlinePeers[k];
+      }
     }
 
-    function playChime(freq = 580, dur = 0.09, type = "sine") {
-      if (!soundEnabled) return;
+    function pulsePeers() {
+      onlinePeers[myId] = { name: myName, seen: Date.now() };
+      cleanPeers();
+      if (bc) bc.postMessage({ type: "PRESENCE", from: myId, name: myName, ts: Date.now() });
+      renderPeers();
+    }
+
+    function toast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function ensureAudio() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playNote(freq, dur = 0.14, type = "triangle", gainVal = 0.045) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
       } catch (_) {}
     }
 
-    function speakPhrase(text) {
-      if (!text) return;
-      state.speech = text;
-      document.getElementById("speechBubble").textContent = text;
-      if (soundEnabled && "speechSynthesis" in window) {
+    // Secuencia musical ambiental suave estilo pop-pastel de la casa
+    const ROOM_SCALES = {
+      studio: [523.25, 659.25, 783.99, 987.77, 783.99, 659.25],
+      lounge: [392.0, 493.88, 587.33, 739.99, 587.33, 493.88],
+      kitchen: [440.0, 554.37, 659.25, 880.0, 659.25, 554.37],
+      spa: [493.88, 622.25, 739.99, 987.77, 739.99, 622.25],
+      bedroom: [329.63, 392.0, 493.88, 659.25, 493.88, 392.0]
+    };
+    let noteStep = 0;
+
+    function startMusicLoop() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = setInterval(() => {
+        if (!musicOn || world.sleeping) return;
+        const scale = ROOM_SCALES[world.room] || ROOM_SCALES.studio;
+        const freq = scale[noteStep % scale.length];
+        noteStep++;
+        playNote(freq, 0.22, world.room === "bedroom" ? "sine" : "triangle", 0.022);
+      }, 620);
+    }
+
+    function sayLine(line) {
+      if (!line) return;
+      world.speech = line;
+      document.getElementById("speechOverlay").textContent = line;
+      if (voiceOn && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = "es-ES";
-          utter.pitch = 1.45;
-          utter.rate = 1.05;
-          utter.volume = 0.7;
-          window.speechSynthesis.speak(utter);
+          const u = new SpeechSynthesisUtterance(line);
+          u.lang = "es-ES";
+          u.pitch = 1.48;
+          u.rate = 1.04;
+          u.volume = 0.75;
+          window.speechSynthesis.speak(u);
         } catch (_) {}
       }
     }
 
-    function clampStat(val) {
-      return Math.max(0, Math.min(100, Math.round(val)));
+    function playSingTune() {
+      world.singingUntil = Date.now() + 3400;
+      world.pose = "star";
+      spawnBurst(0.5, 0.45, 14, "#ff8ec2");
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 880.0];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playNote(n, 0.2, "sine", 0.05), idx * 170);
+      });
+      completeMission("pet");
+      adjustStats({ mood: 12, coins: 12, say: "♫ La-la-la ♪ ¡Cantemos juntas en la casa!", line: lineFromAction(`${myName} puso a cantar a Luna`) });
     }
 
-    function applyCare({ mood = 0, hunger = 0, clean = 0, energy = 0, coins = 0, say = "", log = "" }) {
-      state.stats.mood = clampStat(state.stats.mood + mood);
-      state.stats.hunger = clampStat(state.stats.hunger + hunger);
-      state.stats.clean = clampStat(state.stats.clean + clean);
-      state.stats.energy = clampStat(state.stats.energy + energy);
-      state.coins = Math.max(0, state.coins + coins);
-      playChime(640, 0.1, "triangle");
-      if (say) speakPhrase(say);
-      saveAndBroadcast(log || null, say || state.speech);
+    function lineFromAction(txt) {
+      world.messages = [...(world.messages || []), {
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        author: "Casa 24/7",
+        text: txt,
+        time: nowLabel(),
+        sys: true
+      }].slice(-50);
+      return world.speech;
     }
 
-    // Acciones contextuales por habitación
+    function clamp100(v) {
+      return Math.max(0, Math.min(100, Math.round(v)));
+    }
+
+    function completeMission(key) {
+      if (!world.missions[key]) {
+        world.missions[key] = true;
+        world.coins += 20;
+        toast("¡Misión completada! +20 monedas");
+      }
+    }
+
+    function adjustStats({ mood = 0, hunger = 0, clean = 0, energy = 0, coins = 0, say = "", line = "" }) {
+      world.stats.mood = clamp100(world.stats.mood + mood);
+      world.stats.hunger = clamp100(world.stats.hunger + hunger);
+      world.stats.clean = clamp100(world.stats.clean + clean);
+      world.stats.energy = clamp100(world.stats.energy + energy);
+      world.coins = Math.max(0, world.coins + coins);
+      if (line) lineFromAction(line);
+      if (say) sayLine(say);
+      syncWorld(say || world.speech);
+    }
+
     const ROOM_ACTIONS = {
-      living: [
-        { label: "💕 Dar cariño (+Ánimo)", run: () => applyCare({ mood: 10, coins: 5, say: "¡Qué rico cariño! Me encanta estar contigo ✨", log: `${playerName} dio cariño a la conejita` }) },
-        { label: "🎀 Jugar con pelota (+Monedas)", run: () => {
-          spawnBubbles(8, "#f29bc1");
-          applyCare({ mood: 14, energy: -8, coins: 15, say: "¡A jugar! ¡Atrápame si puedes!", log: `${playerName} jugó con la conejita (+15 monedas)` });
+      studio: [
+        { label: "🎤 Ensayo Pop (+Ánimo)", act: () => {
+          world.singingUntil = Date.now() + 2600;
+          playNote(659.25, 0.16, "triangle", 0.05);
+          completeMission("pet");
+          adjustStats({ mood: 14, energy: -6, coins: 14, say: "¡Qué energía en el estudio! A brillar ✨", line: `${myName} ensayó con Luna` });
         }},
-        { label: "💬 Saludar a la casa", run: () => speakPhrase(`¡Hola ${playerName}! La casa está abierta 24/7.`) }
+        { label: "💖 Dar cariño", act: () => {
+          spawnBurst(0.5, 0.5, 10, "#ff8ec2");
+          completeMission("pet");
+          adjustStats({ mood: 10, coins: 6, say: "¡Qué apapacho tan rico! Gracias 💖", line: `${myName} abrazó a Luna` });
+        }},
+        { label: "🌟 Pose de estrella", act: () => {
+          world.pose = "star";
+          world.sleeping = false;
+          adjustStats({ mood: 8, coins: 5, say: "¡Lista para la foto del escenario!", line: `${myName} puso a Luna en pose estrella` });
+        }}
+      ],
+      lounge: [
+        { label: "🛋️ Charla en la sala", act: () => {
+          completeMission("pet");
+          adjustStats({ mood: 11, coins: 7, say: `¡Me encanta platicar contigo, ${myName}! ¿Qué soñamos hoy?`, line: `${myName} charló con Luna en la sala` });
+        }},
+        { label: "🎁 Regalo de monedas (+15)", act: () => {
+          spawnBurst(0.5, 0.55, 12, "#ffd176");
+          adjustStats({ mood: 8, coins: 15, say: "¡Un detalle dorado para decorar la casa!", line: `${myName} dejó +15 monedas en la sala` });
+        }}
       ],
       kitchen: [
-        { label: "🍓 Dar fresa dulce (+Hambre)", run: () => applyCare({ hunger: 18, mood: 6, coins: 5, say: "¡Mmm, fresa fresca! Qué delicia.", log: `${playerName} le dio una fresa` }) },
-        { label: "🥕 Dar zanahoria crujiente", run: () => applyCare({ hunger: 22, energy: 5, coins: 6, say: "¡Ñam ñam! Crocante y rica.", log: `${playerName} le dio una zanahoria` }) },
-        { label: "🧋 Batido de moras", run: () => applyCare({ hunger: 15, mood: 12, energy: 8, coins: 8, say: "¡Qué refrescante batido! Gracias 💖", log: `${playerName} le sirvió un batido` }) }
+        { label: "🍓 Fresas con crema", act: () => {
+          spawnBurst(0.5, 0.52, 10, "#ff8ec2");
+          completeMission("feed");
+          adjustStats({ hunger: 20, mood: 8, coins: 6, say: "¡Mmm, fresas dulces! Qué delicia.", line: `${myName} le dio fresas a Luna` });
+        }},
+        { label: "🥕 Bocadillo crujiente", act: () => {
+          completeMission("feed");
+          adjustStats({ hunger: 24, energy: 6, coins: 7, say: "¡Crocante y sabroso! Ya tengo pilas.", line: `${myName} alimentó a Luna` });
+        }},
+        { label: "🍵 Té de lavanda", act: () => {
+          completeMission("feed");
+          adjustStats({ hunger: 14, mood: 12, energy: 10, coins: 8, say: "¡Qué calientito y calmante! Gracias ✨", line: `${myName} le sirvió té a Luna` });
+        }}
       ],
-      bath: [
-        { label: "🧼 Poner espuma de jabón", run: () => {
-          state.foam = Math.min(100, (state.foam || 0) + 45);
-          spawnBubbles(16, "#d9f7ff");
-          applyCare({ mood: 6, coins: 5, say: "¡Cuánta espuma esponjosa! Haz clic en las burbujas.", log: `${playerName} puso espuma en el baño` });
+      spa: [
+        { label: "🧼 Espuma de burbujas", act: () => {
+          world.foam = Math.min(100, (world.foam || 0) + 50);
+          spawnBurst(0.5, 0.55, 18, "#8ae5d4");
+          completeMission("bath");
+          adjustStats({ mood: 8, coins: 6, say: "¡Cuántas burbujas! Toca las que flotan para reventarlas.", line: `${myName} llenó de espuma el baño` });
         }},
-        { label: "🚿 Enjuagar y secar (+Limpieza)", run: () => {
-          state.foam = 0;
-          state.bubbles = [];
-          applyCare({ clean: 28, mood: 10, coins: 12, say: "¡Listo! Huelo a flores frescas y estoy limpia.", log: `${playerName} bañó a la conejita (+12 monedas)` });
-        }},
-        { label: "🫧 Reventar burbujas", run: () => {
-          const popped = (state.bubbles || []).length;
-          state.bubbles = [];
-          applyCare({ mood: 8, coins: popped ? Math.min(15, popped * 2 + 4) : 4, say: "¡Pop pop! Me encantan las burbujas.", log: `${playerName} reventó burbujas` });
+        { label: "🚿 Ducha y brillo", act: () => {
+          world.foam = 0;
+          world.particles = [];
+          completeMission("bath");
+          adjustStats({ clean: 30, mood: 10, coins: 12, say: "¡Súper limpia y perfumada! Lista para el escenario.", line: `${myName} bañó a Luna` });
         }}
       ],
       bedroom: [
-        { label: "🌙 Dormir siesta (+Energía)", run: () => {
-          state.sleeping = !state.sleeping;
-          applyCare({
-            energy: state.sleeping ? 16 : 6,
-            mood: 5,
-            say: state.sleeping ? "Zzz... dulces sueños en nuestra casita 🌙" : "¡Buenos días! Ya desperté con energía.",
-            log: state.sleeping ? `${playerName} acostó a la conejita` : `${playerName} despertó a la conejita`
+        { label: "🌙 Dormir / Despertar", act: () => {
+          world.sleeping = !world.sleeping;
+          adjustStats({
+            energy: world.sleeping ? 18 : 6,
+            mood: 6,
+            say: world.sleeping ? "Zzz... soñando con luces y música 🌙" : "¡Buenos días! Ya desperté con toda la actitud.",
+            line: world.sleeping ? `${myName} acostó a Luna` : `${myName} despertó a Luna`
           });
         }},
-        { label: "📖 Contar cuento corto", run: () => applyCare({ mood: 14, energy: 6, coins: 8, say: "Érase una vez una conejita con una casa llena de amigos...", log: `${playerName} le contó un cuento` }) }
+        { label: "✨ Pedir un deseo", act: () => {
+          spawnBurst(0.5, 0.35, 14, "#b996ff");
+          adjustStats({ mood: 14, energy: 8, coins: 10, say: "Pido que nunca falten risas en nuestra casa.", line: `${myName} pidió un deseo con Luna` });
+        }}
       ]
     };
 
-    function spawnBubbles(count, color = "#fff") {
-      state.bubbles = state.bubbles || [];
+    function spawnBurst(nx, ny, count, color) {
+      world.particles = world.particles || [];
       for (let i = 0; i < count; i++) {
-        state.bubbles.push({
-          x: 0.25 + Math.random() * 0.5,
-          y: 0.35 + Math.random() * 0.4,
-          r: 8 + Math.random() * 14,
-          vy: -0.0012 - Math.random() * 0.0018,
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const spd = 0.0014 + Math.random() * 0.0024;
+        world.particles.push({
+          x: nx,
+          y: ny,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.0012,
+          r: 6 + Math.random() * 9,
+          life: 1,
           color
         });
       }
     }
 
-    // Dibujo en canvas de la habitación + decoración + conejita estilo My Talking Angela
-    const canvas = document.getElementById("worldCanvas");
+    // Escena visual con profundidad, iluminación y conejita expresiva
+    const canvas = document.getElementById("stageCanvas");
     const ctx = canvas.getContext("2d");
-    let bunnyBounce = 0;
-    let blinkTimer = 0;
-    let isBlinking = false;
+    let hopAnim = 0;
+    let blinkClock = 0;
+    let blinking = false;
 
-    function triggerBounce() {
-      bunnyBounce = 1;
+    function triggerHop() {
+      hopAnim = 1;
     }
 
-    function drawRoomBackground(w, h) {
-      const room = state.roomView;
-      const wallGrads = {
-        living: ["#2e2242", "#1e162d"],
-        kitchen: ["#3c2334", "#241522"],
-        bath: ["#1b3142", "#11202c"],
-        bedroom: ["#1c1936", "#110f24"]
+    function drawBackground(w, h, t) {
+      const palettes = {
+        studio: ["#2b1942", "#160d24"],
+        lounge: ["#341d38", "#1b1021"],
+        kitchen: ["#3c2130", "#21111b"],
+        spa: ["#172f42", "#0c1b29"],
+        bedroom: ["#181433", "#0c0a1c"]
       };
-      const [topCol, botCol] = wallGrads[room] || wallGrads.living;
-      const wallGrad = ctx.createLinearGradient(0, 0, 0, h * 0.72);
-      wallGrad.addColorStop(0, topCol);
-      wallGrad.addColorStop(1, botCol);
-      ctx.fillStyle = wallGrad;
-      ctx.fillRect(0, 0, w, h * 0.72);
+      const [cTop, cBot] = palettes[world.room] || palettes.studio;
+      const g = ctx.createLinearGradient(0, 0, 0, h * 0.74);
+      g.addColorStop(0, cTop);
+      g.addColorStop(1, cBot);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h * 0.74);
 
-      // Piso
-      const floorGrad = ctx.createLinearGradient(0, h * 0.72, 0, h);
-      floorGrad.addColorStop(0, room === "bath" ? "#264459" : "#3a293c");
-      floorGrad.addColorStop(1, room === "bath" ? "#172b3a" : "#221724");
-      ctx.fillStyle = floorGrad;
-      ctx.fillRect(0, h * 0.72, w, h * 0.28);
+      const fg = ctx.createLinearGradient(0, h * 0.74, 0, h);
+      fg.addColorStop(0, world.room === "spa" ? "#214057" : "#3a253d");
+      fg.addColorStop(1, world.room === "spa" ? "#112433" : "#1d1121");
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, h * 0.74, w, h * 0.26);
 
-      // Línea de zócalo
-      ctx.fillStyle = "rgba(255,255,255,0.08)";
-      ctx.fillRect(0, h * 0.715, w, 4);
+      // Luz cenital suave estilo escenario / lámpara
+      const spot = ctx.createRadialGradient(w * 0.5, h * 0.18, 20, w * 0.5, h * 0.52, w * 0.45);
+      spot.addColorStop(0, "rgba(255, 224, 244, 0.14)");
+      spot.addColorStop(1, "rgba(255, 224, 244, 0)");
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, w, h);
 
-      // Ventana con cielo
+      // Ventana lateral
       ctx.save();
-      ctx.fillStyle = room === "bedroom" ? "#10142c" : "#293b59";
+      ctx.fillStyle = world.room === "bedroom" ? "#0d1229" : "#24395c";
       ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = 6;
+      ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.roundRect(w * 0.08, h * 0.11, w * 0.19, h * 0.28, 18);
+      ctx.roundRect(w * 0.07, h * 0.11, w * 0.17, h * 0.27, 18);
       ctx.fill();
       ctx.stroke();
 
-      // Luna o estrellita en ventana
-      ctx.fillStyle = "#fff1b8";
+      ctx.fillStyle = "#ffe89e";
       ctx.beginPath();
-      ctx.arc(w * 0.15, h * 0.2, 16, 0, Math.PI * 2);
+      ctx.arc(w * 0.13, h * 0.19, 14, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Decoración de la casa activa
-      if (state.decor.rug) {
+      // Decoración de la casa
+      if (world.decor.neon) {
         ctx.save();
-        ctx.fillStyle = "rgba(242, 155, 193, 0.22)";
-        ctx.strokeStyle = "rgba(242, 155, 193, 0.45)";
+        const hue = (t * 0.04) % 360;
+        ctx.strokeStyle = `hsla(${hue}, 90%, 75%, 0.65)`;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(w * 0.31, h * 0.08, w * 0.38, h * 0.07, 999);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (world.decor.rug) {
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 142, 194, 0.22)";
+        ctx.strokeStyle = "rgba(255, 142, 194, 0.48)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(w * 0.5, h * 0.84, w * 0.24, h * 0.075, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.5, h * 0.85, w * 0.26, h * 0.075, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
       }
 
-      if (state.decor.lamp) {
+      if (world.decor.plant) {
         ctx.save();
-        const lx = w * 0.78, ly = h * 0.54;
-        const glow = ctx.createRadialGradient(lx, ly - 30, 6, lx, ly - 30, 115);
-        glow.addColorStop(0, "rgba(246, 207, 120, 0.35)");
-        glow.addColorStop(1, "rgba(246, 207, 120, 0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(lx, ly - 30, 115, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#f6cf78";
-        ctx.beginPath();
-        ctx.moveTo(lx - 24, ly - 25);
-        ctx.lineTo(lx + 24, ly - 25);
-        ctx.lineTo(lx + 14, ly - 52);
-        ctx.lineTo(lx - 14, ly - 52);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#d9b7ff";
-        ctx.fillRect(lx - 3, ly - 25, 6, 46);
-        ctx.fillRect(lx - 16, ly + 19, 32, 6);
-        ctx.restore();
-      }
-
-      if (state.decor.plant) {
-        ctx.save();
-        const px = w * 0.89, py = h * 0.69;
-        ctx.fillStyle = "#e8927c";
+        const px = w * 0.88, py = h * 0.71;
+        ctx.fillStyle = "#e58d75";
         ctx.beginPath();
         ctx.moveTo(px - 18, py);
         ctx.lineTo(px + 18, py);
@@ -976,631 +1152,644 @@
         ctx.lineTo(px - 13, py - 24);
         ctx.closePath();
         ctx.fill();
-
-        ctx.fillStyle = "#7cd6c4";
+        ctx.fillStyle = "#76dfc9";
         ctx.beginPath();
-        ctx.arc(px - 10, py - 34, 13, 0, Math.PI * 2);
-        ctx.arc(px + 10, py - 34, 13, 0, Math.PI * 2);
-        ctx.arc(px, py - 46, 15, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = "#ff9bc4";
-        ctx.beginPath();
-        ctx.arc(px, py - 44, 5, 0, Math.PI * 2);
+        ctx.arc(px - 11, py - 34, 13, 0, Math.PI * 2);
+        ctx.arc(px + 11, py - 34, 13, 0, Math.PI * 2);
+        ctx.arc(px, py - 47, 16, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      if (state.decor.frame) {
+      if (world.decor.poster) {
         ctx.save();
-        const fx = w * 0.42, fy = h * 0.14;
-        ctx.fillStyle = "#38284a";
-        ctx.strokeStyle = "#f6cf78";
-        ctx.lineWidth = 4;
+        const fx = w * 0.74, fy = h * 0.14;
+        ctx.fillStyle = "#2b1d42";
+        ctx.strokeStyle = "#ffd176";
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
-        ctx.roundRect(fx, fy, 118, 84, 10);
+        ctx.roundRect(fx, fy, 122, 82, 12);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = "#f29bc1";
-        ctx.font = "bold 13px system-ui, sans-serif";
+        ctx.fillStyle = "#ff8ec2";
+        ctx.font = "800 13px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("AMIGAS 24/7", fx + 59, fy + 38);
-        ctx.fillStyle = "#9ce0d4";
-        ctx.font = "12px system-ui, sans-serif";
-        ctx.fillText(`Sala: ${currentRoom}`, fx + 59, fy + 60);
+        ctx.fillText("LUNA LIVE", fx + 61, fy + 36);
+        ctx.fillStyle = "#8ae5d4";
+        ctx.font = "700 11.5px system-ui, sans-serif";
+        ctx.fillText(`SALA ${currentCode}`, fx + 61, fy + 58);
         ctx.restore();
       }
 
-      // Mueble principal de cada habitación
-      if (room === "bath") {
+      // Accesorios del cuarto
+      if (world.room === "studio") {
         ctx.save();
-        const bx = w * 0.66, by = h * 0.62;
-        ctx.fillStyle = "#e9f5ff";
+        const mx = w * 0.24, my = h * 0.78;
+        ctx.strokeStyle = "#d9c8f5";
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(bx, by, 175, 68, [10, 10, 28, 28]);
-        ctx.fill();
-        ctx.fillStyle = "#7cd6c4";
-        ctx.fillRect(bx + 8, by + 10, 159, 14);
-        ctx.restore();
-      } else if (room === "kitchen") {
-        ctx.save();
-        const mx = w * 0.66, my = h * 0.66;
-        ctx.fillStyle = "#5c3c52";
+        ctx.moveTo(mx, my);
+        ctx.lineTo(mx + 14, my - 92);
+        ctx.stroke();
+        ctx.fillStyle = "#ff8ec2";
         ctx.beginPath();
-        ctx.roundRect(mx, my, 170, 20, 8);
-        ctx.fill();
-        ctx.fillStyle = "#ff7aa8";
-        ctx.beginPath();
-        ctx.arc(mx + 42, my - 8, 10, 0, Math.PI * 2);
-        ctx.arc(mx + 88, my - 10, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      } else if (room === "bedroom") {
-        ctx.save();
-        const cx = w * 0.14, cy = h * 0.62;
-        ctx.fillStyle = "#4b3869";
-        ctx.beginPath();
-        ctx.roundRect(cx, cy, 165, 58, 12);
-        ctx.fill();
-        ctx.fillStyle = "#f29bc1";
-        ctx.beginPath();
-        ctx.roundRect(cx + 8, cy + 12, 149, 36, 8);
+        ctx.arc(mx + 14, my - 98, 12, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
     }
 
-    function drawBunny(w, h, time) {
-      const palette = FUR_COLORS[state.furIndex] || FUR_COLORS[1];
+    function drawLuna(w, h, t) {
+      const fur = FURS[world.furIndex] || FURS[0];
       const cx = w * 0.5;
-      const breath = Math.sin(time * 0.0032) * 3.5;
-      const bounceOffset = -Math.sin(bunnyBounce * Math.PI) * 24;
-      const cy = h * 0.57 + breath + bounceOffset;
+      const sway = Math.sin(t * 0.0028) * 3;
+      const jump = -Math.sin(hopAnim * Math.PI) * 26;
+      const cy = h * 0.58 + sway + jump;
+      const singing = Date.now() < (world.singingUntil || 0);
 
-      // Sombra en el suelo
+      // Sombra en el piso
       ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
       ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.83, 68 - Math.abs(bounceOffset) * 0.4, 15, 0, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.5, h * 0.84, 72 - Math.abs(jump) * 0.4, 16, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Orejas largas de conejita
+      // Orejas largas articuladas con sombreado interno
       for (const side of [-1, 1]) {
         ctx.save();
-        ctx.translate(side * 28, -56);
-        ctx.rotate(side * 0.16 + Math.sin(time * 0.0025 + side) * 0.04);
+        ctx.translate(side * 28, -58);
+        const earSwing = side * 0.18 + Math.sin(t * 0.003 + side) * 0.06 + (singing ? Math.sin(t * 0.015 + side) * 0.08 : 0);
+        ctx.rotate(earSwing);
 
-        ctx.fillStyle = palette.fur;
+        const eg = ctx.createLinearGradient(0, -78, 0, 0);
+        eg.addColorStop(0, fur.coat);
+        eg.addColorStop(1, fur.shade);
+        ctx.fillStyle = eg;
         ctx.strokeStyle = "rgba(255,255,255,0.28)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.ellipse(0, -34, 17, 44, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, -36, 17, 46, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = palette.inner;
+        ctx.fillStyle = fur.ear;
         ctx.beginPath();
-        ctx.ellipse(0, -34, 9, 30, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, -36, 9, 32, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // Cuerpo
-      ctx.fillStyle = palette.fur;
-      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      // Brazos suaves
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.translate(side * 42, 26);
+        const armAng = singing ? side * (-0.55 + Math.sin(t * 0.012) * 0.25) : side * 0.35;
+        ctx.rotate(armAng);
+        ctx.fillStyle = fur.shade;
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 11, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Cuerpo con volumen
+      const bg = ctx.createRadialGradient(-12, 28, 8, 0, 44, 58);
+      bg.addColorStop(0, fur.coat);
+      bg.addColorStop(1, fur.shade);
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.ellipse(0, 44, 48, 52, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Lazo/moñito coqueto en el pecho
-      ctx.fillStyle = "#f29bc1";
+      // Lazo dorado y rosa en el cuello
+      ctx.fillStyle = "#ff8ec2";
       ctx.beginPath();
       ctx.moveTo(0, 6);
-      ctx.lineTo(-18, -4);
+      ctx.lineTo(-19, -4);
       ctx.lineTo(-14, 14);
       ctx.closePath();
       ctx.fill();
       ctx.beginPath();
       ctx.moveTo(0, 6);
-      ctx.lineTo(18, -4);
+      ctx.lineTo(19, -4);
       ctx.lineTo(14, 14);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = "#f6cf78";
+      ctx.fillStyle = "#ffd176";
       ctx.beginPath();
-      ctx.arc(0, 6, 5.5, 0, Math.PI * 2);
+      ctx.arc(0, 6, 6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Cabeza grande expresiva estilo My Talking Angela
-      ctx.fillStyle = palette.fur;
+      // Cabeza estilizada estilo Angela
+      const hg = ctx.createRadialGradient(-14, -44, 10, 0, -26, 62);
+      hg.addColorStop(0, fur.coat);
+      hg.addColorStop(1, fur.shade);
+      ctx.fillStyle = hg;
       ctx.beginPath();
       ctx.ellipse(0, -26, 58, 48, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       // Mejillas rosadas
-      ctx.fillStyle = palette.cheek;
-      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = fur.cheek;
+      ctx.globalAlpha = 0.52;
       ctx.beginPath();
-      ctx.ellipse(-32, -14, 11, 7, 0, 0, Math.PI * 2);
-      ctx.ellipse(32, -14, 11, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(-33, -14, 11, 7, 0, 0, Math.PI * 2);
+      ctx.ellipse(33, -14, 11, 7, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      // Ojos grandes y pestañas
-      const expr = state.sleeping ? "sleepy" : state.expression;
+      // Ojos grandes con brillo y pestañas
+      const pose = world.sleeping ? "sleep" : world.pose;
       for (const side of [-1, 1]) {
         const ex = side * 21;
         const ey = -30;
-
-        if (expr === "sleepy" || isBlinking || (expr === "wink" && side === 1)) {
-          ctx.strokeStyle = "#2b1b3d";
+        if (pose === "sleep" || blinking || (pose === "wink" && side === 1)) {
+          ctx.strokeStyle = "#241336";
           ctx.lineWidth = 3.2;
           ctx.lineCap = "round";
           ctx.beginPath();
           ctx.arc(ex, ey, 9, 0.15 * Math.PI, 0.85 * Math.PI);
           ctx.stroke();
         } else {
-          const r = expr === "surprised" ? 13 : 11;
-          ctx.fillStyle = "#231533";
+          const r = pose === "wow" ? 13.5 : 11.5;
+          ctx.fillStyle = "#221233";
           ctx.beginPath();
           ctx.ellipse(ex, ey, r * 0.92, r, 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // Brillo en el ojo
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(ex - 3.5, ey - 4, 3.8, 0, Math.PI * 2);
-          ctx.arc(ex + 3.5, ey + 2.5, 1.8, 0, Math.PI * 2);
+          ctx.arc(ex - 3.6, ey - 4.2, 4, 0, Math.PI * 2);
+          ctx.arc(ex + 3.6, ey + 2.6, 1.8, 0, Math.PI * 2);
           ctx.fill();
 
-          // Pestañita lateral
-          ctx.strokeStyle = "#231533";
-          ctx.lineWidth = 2.4;
+          ctx.strokeStyle = "#221233";
+          ctx.lineWidth = 2.5;
           ctx.beginPath();
           ctx.moveTo(ex + side * 8, ey - 7);
-          ctx.lineTo(ex + side * 14, ey - 11);
+          ctx.lineTo(ex + side * 15, ey - 12);
           ctx.stroke();
         }
       }
 
-      // Naricita y boca
-      ctx.fillStyle = "#ff85b3";
+      // Naricita y boca cantando / sonriendo
+      ctx.fillStyle = "#ff77b2";
       ctx.beginPath();
       ctx.ellipse(0, -17, 5.5, 4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "#2b1b3d";
+      ctx.strokeStyle = "#241336";
       ctx.lineWidth = 2.6;
       ctx.lineCap = "round";
-      if (expr === "surprised") {
-        ctx.fillStyle = "#ff85b3";
+      if (singing || pose === "wow") {
+        const openR = singing ? 5.5 + Math.abs(Math.sin(t * 0.015)) * 4.5 : 7;
+        ctx.fillStyle = "#ff77b2";
         ctx.beginPath();
-        ctx.arc(0, -6, 6.5, 0, Math.PI * 2);
+        ctx.ellipse(0, -5, 6.5, openR, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
       } else {
         ctx.beginPath();
-        ctx.arc(-6, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.arc(-6.5, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(6, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.arc(6.5, -10, 6.5, 0.1 * Math.PI, 0.9 * Math.PI);
         ctx.stroke();
       }
 
-      // Espuma del baño si tiene espuma puesta
-      if ((state.foam || 0) > 0) {
-        const puffs = Math.ceil((state.foam / 100) * 14);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        for (let i = 0; i < puffs; i++) {
-          const angle = (i / puffs) * Math.PI * 2;
-          const px = Math.cos(angle) * 34;
-          const py = 24 + Math.sin(angle) * 26;
+      // Espuma del baño
+      if ((world.foam || 0) > 0) {
+        const n = Math.ceil((world.foam / 100) * 14);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
           ctx.beginPath();
-          ctx.arc(px, py, 12, 0, Math.PI * 2);
+          ctx.arc(Math.cos(a) * 35, 24 + Math.sin(a) * 26, 12, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
       ctx.restore();
 
-      // Burbujas flotantes
-      state.bubbles = state.bubbles || [];
-      for (let i = state.bubbles.length - 1; i >= 0; i--) {
-        const b = state.bubbles[i];
-        b.y += b.vy;
-        if (b.y < 0.08) {
-          state.bubbles.splice(i, 1);
+      // Partículas / burbujas / notas
+      world.particles = world.particles || [];
+      for (let i = world.particles.length - 1; i >= 0; i--) {
+        const p = world.particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.016;
+        if (p.life <= 0 || p.y < 0.05) {
+          world.particles.splice(i, 1);
           continue;
         }
         ctx.save();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.fillStyle = "rgba(180, 238, 255, 0.22)";
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.strokeStyle = p.color || "#ffffff";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
       }
     }
 
-    function renderFrame(time) {
+    function loopCanvas(t) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawRoomBackground(canvas.width, canvas.height);
-      drawBunny(canvas.width, canvas.height, time);
+      drawBackground(canvas.width, canvas.height, t);
+      drawLuna(canvas.width, canvas.height, t);
 
-      if (bunnyBounce > 0) {
-        bunnyBounce = Math.max(0, bunnyBounce - 0.045);
+      if (hopAnim > 0) hopAnim = Math.max(0, hopAnim - 0.045);
+      blinkClock += 16;
+      if (!blinking && blinkClock > 3300) {
+        blinking = true;
+        blinkClock = 0;
+      } else if (blinking && blinkClock > 150) {
+        blinking = false;
+        blinkClock = 0;
       }
-
-      blinkTimer += 16;
-      if (!isBlinking && blinkTimer > 3400) {
-        isBlinking = true;
-        blinkTimer = 0;
-      } else if (isBlinking && blinkTimer > 150) {
-        isBlinking = false;
-        blinkTimer = 0;
-      }
-
-      requestAnimationFrame(renderFrame);
+      requestAnimationFrame(loopCanvas);
     }
-    requestAnimationFrame(renderFrame);
+    requestAnimationFrame(loopCanvas);
 
-    // Clic o toque en el canvas: reventar burbujas o acariciar a la conejita
     canvas.addEventListener("pointerdown", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width;
-      const ny = (e.clientY - rect.top) / rect.height;
+      const r = canvas.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = (e.clientY - r.top) / r.height;
 
-      // Revisar si tocó una burbuja
-      state.bubbles = state.bubbles || [];
-      for (let i = state.bubbles.length - 1; i >= 0; i--) {
-        const b = state.bubbles[i];
-        const dx = nx - b.x;
-        const dy = ny - b.y;
-        if (Math.hypot(dx * canvas.width, dy * canvas.height) <= b.r + 14) {
-          state.bubbles.splice(i, 1);
-          playChime(780, 0.06, "sine");
-          applyCare({ mood: 3, coins: 2, say: "¡Pop! Burbuja reventada ✨" });
+      // Reventar partícula o burbuja si se toca cerca
+      world.particles = world.particles || [];
+      for (let i = world.particles.length - 1; i >= 0; i--) {
+        const p = world.particles[i];
+        if (Math.hypot((nx - p.x) * canvas.width, (ny - p.y) * canvas.height) <= p.r + 14) {
+          world.particles.splice(i, 1);
+          playNote(820, 0.07, "sine", 0.04);
+          adjustStats({ mood: 3, coins: 2, say: "¡Pop! Qué brillito." });
           return;
         }
       }
 
-      triggerBounce();
-      playChime(660, 0.08, "triangle");
-      applyCare({
-        mood: 5,
-        coins: 2,
-        say: "¡Jeje, cosquillas! Qué bueno que estés aquí.",
-        log: `${playerName} acarició a la conejita`
-      });
+      triggerHop();
+      playNote(680, 0.09, "triangle", 0.045);
+      completeMission("pet");
+
+      // Reacción según zona tocada
+      if (ny < 0.43) {
+        adjustStats({ mood: 7, coins: 3, say: "¡Cosquillas en las orejas! Me encanta." });
+      } else if (Math.abs(nx - 0.5) < 0.14 && ny >= 0.43 && ny < 0.62) {
+        world.pose = "wink";
+        adjustStats({ mood: 8, coins: 3, say: "¡Qué buen toque! Siempre lista para ti." });
+      } else {
+        adjustStats({ mood: 6, coins: 3, say: "¡Hola! Qué alegría verte por aquí." });
+      }
     });
 
-    // Escucha opcional por micrófono para que rebote y responda cuando le hablas
-    const micBtn = document.getElementById("micToggleBtn");
+    // Micrófono reactivo opcional
+    const micBtn = document.getElementById("micBtn");
     micBtn.onclick = async () => {
-      if (micActive) {
-        stopMic();
+      if (micOn) {
+        micOn = false;
+        if (micLoopId) cancelAnimationFrame(micLoopId);
+        if (micStream) micStream.getTracks().forEach((t) => t.stop());
+        micBtn.classList.remove("mint-active");
+        micBtn.textContent = "🎙️ Escuchar: OFF";
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("Tu navegador no permite micrófono aquí");
+        toast("Micrófono no disponible en este navegador");
         return;
       }
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") await audioCtx.resume();
-        const src = audioCtx.createMediaStreamSource(micStream);
-        const analyser = audioCtx.createAnalyser();
+        const actx = ensureAudio();
+        const src = actx.createMediaStreamSource(micStream);
+        const analyser = actx.createAnalyser();
         analyser.fftSize = 256;
         src.connect(analyser);
-
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        micActive = true;
-        micBtn.classList.add("active");
-        micBtn.textContent = "🎙️ Escuchar voz: ON";
-        showToast("Micrófono activo: ¡háblale a la conejita!");
-
-        let lastReply = 0;
-        const tick = () => {
-          if (!micActive) return;
-          analyser.getByteFrequencyData(data);
-          let avg = 0;
-          for (let i = 0; i < data.length; i++) avg += data[i];
-          avg /= data.length;
-
-          if (avg > 38) {
-            triggerBounce();
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+        micOn = true;
+        micBtn.classList.add("mint-active");
+        micBtn.textContent = "🎙️ Escuchar: ON";
+        toast("Escuchando tu voz: ¡háblale a Luna!");
+        let lastSpoke = 0;
+        const step = () => {
+          if (!micOn) return;
+          analyser.getByteFrequencyData(buf);
+          let sum = 0;
+          for (let i = 0; i < buf.length; i++) sum += buf[i];
+          if (sum / buf.length > 36) {
+            triggerHop();
             const now = Date.now();
-            if (now - lastReply > 2600) {
-              lastReply = now;
-              const replies = [
-                "¡Te escucho! ¿Qué tal va todo?",
-                "¡Qué bonita voz! Dime qué hacemos.",
-                "¡Estoy atenta! ¿Jugamos o chateamos?"
+            if (now - lastSpoke > 2800) {
+              lastSpoke = now;
+              const lines = [
+                "¡Te oigo clarito! ¿Cantamos o seguimos la historia?",
+                "¡Qué linda voz! Dime qué hacemos en la casa.",
+                "¡Estoy aquí contigo! ¿Qué se te antoja hoy?"
               ];
-              speakPhrase(replies[Math.floor(Math.random() * replies.length)]);
+              sayLine(lines[Math.floor(Math.random() * lines.length)]);
             }
           }
-          micRaf = requestAnimationFrame(tick);
+          micLoopId = requestAnimationFrame(step);
         };
-        micRaf = requestAnimationFrame(tick);
+        micLoopId = requestAnimationFrame(step);
       } catch (_) {
-        showToast("Permiso de micrófono denegado");
+        toast("No se pudo activar el micrófono");
       }
     };
 
-    function stopMic() {
-      micActive = false;
-      if (micRaf) cancelAnimationFrame(micRaf);
-      if (micStream) {
-        micStream.getTracks().forEach((tr) => tr.stop());
-        micStream = null;
-      }
-      micBtn.classList.remove("active");
-      micBtn.textContent = "🎙️ Escuchar voz: OFF";
-    }
+    // Render de interfaz
+    function refreshUI() {
+      const { mood, hunger, clean, energy } = world.stats;
+      document.getElementById("statMood").textContent = `${mood}%`;
+      document.getElementById("statHunger").textContent = `${hunger}%`;
+      document.getElementById("statClean").textContent = `${clean}%`;
+      document.getElementById("statEnergy").textContent = `${energy}%`;
 
-    // Renderizado de interfaz
-    function renderStats() {
-      const { mood, hunger, clean, energy } = state.stats;
-      document.getElementById("moodPct").textContent = `${mood}%`;
-      document.getElementById("hungerPct").textContent = `${hunger}%`;
-      document.getElementById("cleanPct").textContent = `${clean}%`;
-      document.getElementById("energyPct").textContent = `${energy}%`;
+      document.getElementById("barMood").style.width = `${mood}%`;
+      document.getElementById("barHunger").style.width = `${hunger}%`;
+      document.getElementById("barClean").style.width = `${clean}%`;
+      document.getElementById("barEnergy").style.width = `${energy}%`;
 
-      document.getElementById("moodBar").style.width = `${mood}%`;
-      document.getElementById("hungerBar").style.width = `${hunger}%`;
-      document.getElementById("cleanBar").style.width = `${clean}%`;
-      document.getElementById("energyBar").style.width = `${energy}%`;
-      document.getElementById("coinsVal").textContent = state.coins;
-      document.getElementById("speechBubble").textContent = state.speech || "¡Hola!";
-    }
+      document.getElementById("coinsCount").textContent = world.coins;
+      document.getElementById("speechOverlay").textContent = world.speech || "¡Hola!";
+      document.getElementById("headerSub").textContent = `Casa "${currentCode}" · Luna en vivo 24/7`;
 
-    function renderRoomActions() {
-      document.querySelectorAll("[data-room]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.room === state.roomView);
+      const fur = FURS[world.furIndex] || FURS[0];
+      document.getElementById("furLabel").textContent = fur.name;
+
+      document.querySelectorAll("[data-room]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.room === world.room);
       });
-      const container = document.getElementById("roomActions");
-      container.innerHTML = "";
-      const list = ROOM_ACTIONS[state.roomView] || ROOM_ACTIONS.living;
-      list.forEach((act) => {
+
+      const dock = document.getElementById("roomActions");
+      dock.innerHTML = "";
+      (ROOM_ACTIONS[world.room] || ROOM_ACTIONS.studio).forEach((item) => {
         const b = document.createElement("button");
-        b.textContent = act.label;
-        b.onclick = act.run;
-        container.appendChild(b);
-      });
-    }
-
-    function renderSwatches() {
-      const box = document.getElementById("furSwatches");
-      box.innerHTML = "";
-      FUR_COLORS.forEach((c, idx) => {
-        const sw = document.createElement("button");
-        sw.className = "swatch" + (state.furIndex === idx ? " selected" : "");
-        sw.style.background = c.fur;
-        sw.title = c.name;
-        sw.onclick = () => {
-          state.furIndex = idx;
-          triggerBounce();
-          playChime(600 + idx * 35, 0.08, "sine");
-          saveAndBroadcast(`${playerName} cambió el color a ${c.name}`, `¡Me veo genial en ${c.name}!`);
-        };
-        box.appendChild(sw);
+        b.textContent = item.label;
+        b.onclick = item.act;
+        dock.appendChild(b);
       });
 
-      document.querySelectorAll("[data-expr]").forEach((btn) => {
-        btn.classList.toggle("active", state.expression === btn.dataset.expr);
-        btn.onclick = () => {
-          state.expression = btn.dataset.expr;
-          state.sleeping = false;
-          triggerBounce();
-          saveAndBroadcast(null, state.speech);
-        };
-      });
-    }
-
-    function renderDecor() {
-      const grid = document.getElementById("decorGrid");
-      grid.innerHTML = "";
-      DECOR_ITEMS.forEach((item) => {
-        const active = !!state.decor[item.id];
-        const row = document.createElement("div");
-        row.className = "decor-option";
-        row.innerHTML = `<span>${item.icon} ${item.label}</span>`;
+      const swBox = document.getElementById("furSwatches");
+      swBox.innerHTML = "";
+      FURS.forEach((c, i) => {
         const btn = document.createElement("button");
-        if (active) {
-          btn.textContent = "Puesto";
-          btn.className = "active";
-          btn.onclick = () => {
-            state.decor[item.id] = false;
-            saveAndBroadcast(`${playerName} guardó: ${item.label}`);
+        btn.className = "swatch" + (world.furIndex === i ? " selected" : "");
+        btn.style.background = c.coat;
+        btn.title = c.name;
+        btn.onclick = () => {
+          world.furIndex = i;
+          triggerHop();
+          playNote(580 + i * 32, 0.08, "sine", 0.04);
+          completeMission("style");
+          syncWorld(`¡Nuevo look ${c.name}! Me encanta.`);
+        };
+        swBox.appendChild(btn);
+      });
+
+      document.querySelectorAll("[data-pose]").forEach((b) => {
+        b.classList.toggle("active", world.pose === b.dataset.pose);
+        b.onclick = () => {
+          world.pose = b.dataset.pose;
+          world.sleeping = false;
+          triggerHop();
+          completeMission("style");
+          syncWorld(world.speech);
+        };
+      });
+
+      const dList = document.getElementById("decorList");
+      dList.innerHTML = "";
+      DECOR.forEach((d) => {
+        const placed = !!world.decor[d.id];
+        const row = document.createElement("div");
+        row.className = "decor-item";
+        row.innerHTML = `<span>${d.icon} ${d.label}</span>`;
+        const b = document.createElement("button");
+        if (placed) {
+          b.textContent = "En casa";
+          b.className = "active";
+          b.onclick = () => {
+            world.decor[d.id] = false;
+            syncWorld(`Guardamos ${d.label.toLowerCase()}.`);
           };
         } else {
-          btn.textContent = `🪙 ${item.cost}`;
-          btn.onclick = () => {
-            if (state.coins < item.cost) {
-              showToast("Necesitas más monedas (juega o cuida a la conejita)");
+          b.textContent = `🪙 ${d.cost}`;
+          b.onclick = () => {
+            if (world.coins < d.cost) {
+              toast("Te faltan monedas (canta, cuida o completa misiones)");
               return;
             }
-            state.coins -= item.cost;
-            state.decor[item.id] = true;
-            triggerBounce();
-            saveAndBroadcast(`${playerName} colocó ${item.label}`, `¡Qué linda quedó la ${item.label.toLowerCase()}!`);
+            world.coins -= d.cost;
+            world.decor[d.id] = true;
+            triggerHop();
+            syncWorld(`¡Pusimos ${d.label.toLowerCase()} en la casa!`);
           };
         }
-        row.appendChild(btn);
-        grid.appendChild(row);
+        row.appendChild(b);
+        dList.appendChild(row);
+      });
+
+      const node = STORY_NODES[world.storyId] || STORY_NODES.s1;
+      document.getElementById("chapterBadge").textContent = node.chapter;
+      document.getElementById("storyTitle").textContent = node.title;
+      document.getElementById("storyText").textContent = node.text;
+      const scBox = document.getElementById("storyChoices");
+      scBox.innerHTML = "";
+      node.choices.forEach((ch) => {
+        const b = document.createElement("button");
+        b.textContent = `→ ${ch.label} (+${ch.reward} 🪙)`;
+        b.onclick = () => {
+          world.storyId = ch.next;
+          triggerHop();
+          adjustStats({ mood: 8, coins: ch.reward, say: ch.say });
+        };
+        scBox.appendChild(b);
+      });
+
+      const mBox = document.getElementById("missionsBox");
+      mBox.innerHTML = "";
+      const mDefs = [
+        { k: "pet", t: "Dar cariño o cantar con Luna" },
+        { k: "feed", t: "Dar comida o té en la cocina" },
+        { k: "bath", t: "Dar baño de burbujas en el spa" },
+        { k: "style", t: "Cambiar color o pose de estilo" }
+      ];
+      mDefs.forEach((m) => {
+        const done = !!world.missions[m.k];
+        const item = document.createElement("div");
+        item.className = "mission-item" + (done ? " done" : "");
+        item.innerHTML = `<span>${m.t}</span><strong>${done ? "✓ +20" : "+20 🪙"}</strong>`;
+        mBox.appendChild(item);
+      });
+
+      const chat = document.getElementById("chatBox");
+      chat.innerHTML = "";
+      (world.messages || []).forEach((msg) => {
+        const el = document.createElement("div");
+        el.className = "chat-msg" + (msg.sys ? " sys" : "");
+        el.innerHTML = `<div class="chat-head"><span>${esc(msg.author)}</span><span>${esc(msg.time)}</span></div><div>${esc(msg.text)}</div>`;
+        chat.appendChild(el);
+      });
+      chat.scrollTop = chat.scrollHeight;
+      renderPeers();
+    }
+
+    function renderPeers() {
+      cleanPeers();
+      const list = Object.values(onlinePeers);
+      document.getElementById("onlineBadge").textContent = `${list.length} en casa`;
+      const box = document.getElementById("friendsTags");
+      box.innerHTML = "";
+      list.forEach((p) => {
+        const tag = document.createElement("span");
+        tag.className = "friend-tag";
+        tag.textContent = `● ${p.name}`;
+        box.appendChild(tag);
       });
     }
 
-    function renderFriends() {
-      prunePresence();
-      const listEl = document.getElementById("friendsList");
-      listEl.innerHTML = "";
-      const entries = Object.values(presence);
-      document.getElementById("onlineCount").textContent = `${entries.length} en línea`;
-      document.getElementById("statusSubtitle").textContent = `Casa "${currentRoom}" · Abierta 24/7 en vivo`;
-
-      entries.forEach((p) => {
-        const chip = document.createElement("span");
-        chip.className = "friend-chip online";
-        chip.textContent = `● ${p.name}`;
-        listEl.appendChild(chip);
-      });
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function renderChatAndLogs() {
-      const feed = document.getElementById("chatFeed");
-      feed.innerHTML = "";
-      (state.messages || []).forEach((m) => {
-        const div = document.createElement("div");
-        div.className = "msg" + (m.system ? " system" : "");
-        div.innerHTML = `<div class="msg-meta"><span>${escapeHtml(m.author)}</span><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div>`;
-        feed.appendChild(div);
-      });
-      feed.scrollTop = feed.scrollHeight;
-
-      const logEl = document.getElementById("activityLog");
-      logEl.innerHTML = "";
-      (state.logs || []).forEach((l) => {
-        const div = document.createElement("div");
-        div.className = "log-item";
-        div.innerHTML = `<span>${escapeHtml(l.text)}</span><span>${escapeHtml(l.time)}</span>`;
-        logEl.appendChild(div);
-      });
+    function updateClock() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const slot = d.getHours() >= 20 || d.getHours() < 6 ? "Noche" : d.getHours() < 12 ? "Mañana" : "Tarde";
+      document.getElementById("liveClock").textContent = `${hh}:${mm} · ${slot}`;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-    }
-
-    function renderAll() {
-      renderStats();
-      renderRoomActions();
-      renderSwatches();
-      renderDecor();
-      renderFriends();
-      renderChatAndLogs();
-    }
-
-    // Eventos generales
+    // Controles superiores y sala
     document.querySelectorAll("[data-room]").forEach((btn) => {
       btn.onclick = () => {
-        state.roomView = btn.dataset.room;
-        triggerBounce();
-        playChime(520, 0.07, "sine");
-        saveAndBroadcast(`${playerName} fue a ${btn.textContent.trim()}`);
+        world.room = btn.dataset.room;
+        triggerHop();
+        playNote(540, 0.08, "sine", 0.04);
+        syncWorld(`Pasamos a ${btn.textContent.trim()}.`);
       };
     });
 
+    document.getElementById("singBtn").onclick = playSingTune;
     document.getElementById("repeatBtn").onclick = () => {
-      triggerBounce();
-      speakPhrase(state.speech || "¡Hola! Repito lo que me digas.");
+      triggerHop();
+      sayLine(world.speech || "¡Hola! Repito lo que me digas.");
     };
 
-    const soundBtn = document.getElementById("soundToggleBtn");
-    soundBtn.onclick = () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "🔊 Voz y sonidos: ON" : "🔇 Voz y sonidos: OFF";
+    const musicBtn = document.getElementById("musicBtn");
+    musicBtn.onclick = () => {
+      musicOn = !musicOn;
+      musicBtn.classList.toggle("mint-active", musicOn);
+      musicBtn.textContent = musicOn ? "🎵 Música: ON" : "🔇 Música: OFF";
+      if (musicOn) playNote(659.25, 0.12, "triangle", 0.04);
+    };
+
+    const voiceBtn = document.getElementById("voiceBtn");
+    voiceBtn.onclick = () => {
+      voiceOn = !voiceOn;
+      voiceBtn.classList.toggle("active", voiceOn);
+      voiceBtn.textContent = voiceOn ? "🗣️ Voz: ON" : "🤐 Voz: OFF";
     };
 
     document.getElementById("coinsBtn").onclick = () => {
-      applyCare({ coins: 10, mood: 3, say: "¡Un regalito de +10 monedas para la casa!" });
+      adjustStats({ coins: 15, mood: 4, say: "¡Un empujoncito de +15 monedas para la casa!" });
     };
 
-    // Nombre, código de casa e invitación
-    const nameInput = document.getElementById("playerNameInput");
-    const roomInput = document.getElementById("roomCodeInput");
-    nameInput.value = playerName;
-    roomInput.value = currentRoom;
+    const nameInput = document.getElementById("nameInput");
+    const codeInput = document.getElementById("codeInput");
+    nameInput.value = myName;
+    codeInput.value = currentCode;
 
-    document.getElementById("joinRoomBtn").onclick = () => {
+    document.getElementById("connectBtn").onclick = () => {
       const cleanName = (nameInput.value || "Amiga/o").trim().slice(0, 18);
-      const cleanRoom = (roomInput.value || "CONEJITA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "CONEJITA-247";
-      playerName = cleanName;
-      localStorage.setItem("bunny_player_name", playerName);
+      const cleanCode = (codeInput.value || "LUNA-247").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 16) || "LUNA-247";
+      myName = cleanName;
+      localStorage.setItem("luna_co_name", myName);
 
-      if (cleanRoom !== currentRoom) {
-        currentRoom = cleanRoom;
-        roomInput.value = currentRoom;
-        state = loadRoomState(currentRoom);
-        attachChannel(currentRoom);
-        presence = {};
-        const url = new URL(window.location.href);
-        url.searchParams.set("casa", currentRoom);
-        window.history.replaceState({}, "", url);
+      if (cleanCode !== currentCode) {
+        currentCode = cleanCode;
+        codeInput.value = currentCode;
+        world = loadWorld(currentCode);
+        bindBroadcast(currentCode);
+        onlinePeers = {};
+        const u = new URL(window.location.href);
+        u.searchParams.set("casa", currentCode);
+        window.history.replaceState({}, "", u);
       }
-      pingPresence();
-      saveAndBroadcast(`${playerName} se conectó a la casa "${currentRoom}"`);
-      showToast(`Conectada a la casa ${currentRoom}`);
+      pulsePeers();
+      lineFromAction(`${myName} entró a la casa "${currentCode}"`);
+      syncWorld(`¡Qué emoción ver a ${myName} en la casa!`);
+      toast(`Conectada a ${currentCode}`);
     };
 
-    document.getElementById("copyInviteBtn").onclick = () => {
-      const url = new URL(window.location.href);
-      url.searchParams.set("casa", currentRoom);
-      const link = url.toString();
+    document.getElementById("shareBtn").onclick = () => {
+      const u = new URL(window.location.href);
+      u.searchParams.set("casa", currentCode);
+      const link = u.toString();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(() => showToast("Enlace de la casa copiado")).catch(() => showToast(link));
+        navigator.clipboard.writeText(link).then(() => toast("Enlace de la casa copiado")).catch(() => toast(link));
       } else {
-        showToast(link);
+        toast(link);
       }
     };
 
-    // Chat en vivo y reacciones rápidas
-    function sendMessage(text) {
-      const trimmed = (text || "").trim();
-      if (!trimmed) return;
-      state.messages = [...(state.messages || []), {
-        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-        author: playerName,
-        text: trimmed,
-        time: nowTime(),
-        system: false
+    function sendChat(text) {
+      const t = (text || "").trim();
+      if (!t) return;
+      world.messages = [...(world.messages || []), {
+        id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        author: myName,
+        text: t,
+        time: nowLabel(),
+        sys: false
       }].slice(-50);
-      playChime(700, 0.06, "sine");
-      saveAndBroadcast(null, state.speech);
+      playNote(740, 0.07, "sine", 0.04);
+      syncWorld(world.speech);
     }
 
     document.getElementById("chatForm").onsubmit = (e) => {
       e.preventDefault();
-      const input = document.getElementById("chatInput");
-      sendMessage(input.value);
-      input.value = "";
+      const inp = document.getElementById("chatInput");
+      sendChat(inp.value);
+      inp.value = "";
     };
 
-    document.querySelectorAll("[data-quick]").forEach((btn) => {
-      btn.onclick = () => sendMessage(btn.dataset.quick);
+    document.querySelectorAll("[data-q]").forEach((b) => {
+      b.onclick = () => sendChat(b.dataset.q);
     });
 
-    // Ritmo suave continuo 24/7 (bajita de necesidades gradual y latido de presencia)
+    // Pulso continuo 24/7
     setInterval(() => {
-      if (!state.sleeping) {
-        state.stats.hunger = clampStat(state.stats.hunger - 1);
-        state.stats.energy = clampStat(state.stats.energy - 1);
+      if (!world.sleeping) {
+        world.stats.hunger = clamp100(world.stats.hunger - 1);
+        world.stats.energy = clamp100(world.stats.energy - 1);
       } else {
-        state.stats.energy = clampStat(state.stats.energy + 3);
+        world.stats.energy = clamp100(world.stats.energy + 3);
       }
-      state.stats.mood = clampStat(state.stats.mood - 1);
+      world.stats.mood = clamp100(world.stats.mood - 1);
       try {
-        localStorage.setItem(storageKey(currentRoom), JSON.stringify({ ...state, updatedAt: Date.now() }));
+        localStorage.setItem(roomStorageKey(currentCode), JSON.stringify({ ...world, updatedAt: Date.now() }));
       } catch (_) {}
-      renderStats();
-      pingPresence();
+      refreshUI();
+      pulsePeers();
+      updateClock();
     }, 8000);
 
-    pingPresence();
-    renderAll();
+    updateClock();
+    startMusicLoop();
+    pulsePeers();
+    refreshUI();
   </script>
 </body>
 </html>
